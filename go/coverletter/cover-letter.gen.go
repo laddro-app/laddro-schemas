@@ -452,6 +452,17 @@ type CoverLetterStyling struct {
 	LetterFormat *CoverLetterStylingLetterFormat `json:"letterFormat,omitempty"`
 	LineHeight   *float32                        `json:"lineHeight,omitempty"`
 	Margin       *float32                        `json:"margin,omitempty"`
+
+	// Space Vertical rhythm knob, in points — the same field as
+	// `resume.v1.yaml#/components/schemas/Styling/properties/space`,
+	// read through the same fold (`applyStylingToTemplate` in the
+	// document renderer). This is what the cover-letter builder's
+	// "Line height" control steps; every cover-letter template turns it
+	// into gap, padding and `0.8 + space * 0.1` line height, and none
+	// of them reads `lineHeight`.
+	//
+	// Optional. Absent means the template's default.
+	Space *float32 `json:"space,omitempty"`
 }
 
 // CoverLetterStylingLetterFormat Structural letter format. Controls the STRUCTURE of the letter —

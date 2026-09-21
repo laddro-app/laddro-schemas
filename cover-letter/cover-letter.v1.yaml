@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Laddro Cover Letter Schema
-  version: 1.0.0
+  version: 1.1.0
   description: |
     Canonical Cover Letter DTO consumed by laddro-web-app, laddro-backend,
     laddro-career-api, laddro-ai-core, and laddro-career-document-renderer.
@@ -156,6 +156,21 @@ components:
           type: number
         lineHeight:
           type: number
+        space:
+          type: number
+          description: |
+            Vertical rhythm knob, in points — the same field as
+            `resume.v1.yaml#/components/schemas/Styling/properties/space`,
+            read through the same fold (`applyStylingToTemplate` in the
+            document renderer). This is what the cover-letter builder's
+            "Line height" control steps; every cover-letter template turns it
+            into gap, padding and `0.8 + space * 0.1` line height, and none
+            of them reads `lineHeight`.
+
+            Optional. Absent means the template's default.
+          minimum: 4
+          maximum: 16
+          example: 8
         letterFormat:
           type: string
           enum: [modern, us, uk, de, fr]

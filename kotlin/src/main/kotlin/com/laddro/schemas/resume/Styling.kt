@@ -47,6 +47,25 @@ data class Styling(
      */
     val lineHeight: Double? = null,
     /**
+     * Vertical rhythm knob, in points. This is what the builders'
+     * "Line height" control actually steps (4–16 in 0.25 increments,
+     * the canonical DEFAULT_TEMPLATE_BOUNDS.space in the document
+     * renderer).
+     *
+     * It is NOT `lineHeight`. Every template derives three things from
+     * it — block gap, block padding, and its real line height
+     * (`1.0 + space * 0.05` on resumes, `0.8 + space * 0.1` on cover
+     * letters) — while `preferences.lineHeight` is read by no template
+     * at all. Persisting a derived line height therefore cannot restore
+     * the gap and the padding, which is why this field carries `space`
+     * itself.
+     *
+     * Optional. Absent means the template's own default, so documents
+     * saved before this field existed keep rendering exactly as they
+     * did — no backfill.
+     */
+    val space: Double? = null,
+    /**
      * Profile photo URL. Templates that support photos render it; others ignore.
      */
     val photo: String? = null,

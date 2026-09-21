@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Laddro Resume Schema
-  version: 1.2.0
+  version: 1.3.0
   description: |
     Canonical Resume DTO consumed by laddro-web-app, laddro-backend,
     laddro-career-api, laddro-ai-core, and laddro-career-document-renderer.
@@ -13,6 +13,12 @@ info:
     first, in that order. `sections[]` is the reorderable list — array index
     is the section's display position. Items inside each section also use
     array order.
+
+    1.3.0 (2026-09-21): Added Styling.space — the vertical rhythm knob the
+    builders' "Line height" control actually steps. It had no field here, so
+    the value could not be persisted, was absent from the content hash, and
+    reset on every reload. Additive and optional; absent means the template
+    default, so existing documents are unchanged and need no backfill.
 
     1.2.0 (2026-06-06): Added PersonalSection.links — optional array (max 5)
     of user-supplied label+url pairs. Renders as a separate visual cluster
@@ -444,6 +450,28 @@ components:
         lineHeight:
           type: number
           description: Body line-height multiplier (e.g. 1.2, 1.4).
+        space:
+          type: number
+          description: |
+            Vertical rhythm knob, in points. This is what the builders'
+            "Line height" control actually steps (4–16 in 0.25 increments,
+            the canonical DEFAULT_TEMPLATE_BOUNDS.space in the document
+            renderer).
+
+            It is NOT `lineHeight`. Every template derives three things from
+            it — block gap, block padding, and its real line height
+            (`1.0 + space * 0.05` on resumes, `0.8 + space * 0.1` on cover
+            letters) — while `preferences.lineHeight` is read by no template
+            at all. Persisting a derived line height therefore cannot restore
+            the gap and the padding, which is why this field carries `space`
+            itself.
+
+            Optional. Absent means the template's own default, so documents
+            saved before this field existed keep rendering exactly as they
+            did — no backfill.
+          minimum: 4
+          maximum: 16
+          example: 8
         photo:
           type: string
           format: uri
