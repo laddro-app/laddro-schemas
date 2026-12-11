@@ -24,7 +24,7 @@ for entry in "${SPECS[@]}"; do
   # resolved relative to its CWD — so cd into the target package dir first.
   (
     cd "${out_dir}"
-    go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest \
+    go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.8.0 \
       -config cfg.yaml \
       "${spec}"
   )

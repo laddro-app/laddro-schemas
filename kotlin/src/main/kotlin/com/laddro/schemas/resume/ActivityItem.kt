@@ -8,6 +8,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ActivityItem(
     val activity: String,
+    /**
+     * Club
+     */
+    val organization: String? = null,
+    val city: String? = null,
+    /**
+     * Optional link, as the person typed it (a scheme may be missing; renderers add https://).
+     */
+    val url: String? = null,
     val startDate: MonthDate? = null,
     val endDate: MonthDate? = null,
     val current: Boolean? = false,

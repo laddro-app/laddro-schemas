@@ -9,6 +9,13 @@ import kotlinx.serialization.Serializable
 data class SkillItem(
     val skill: String,
     /**
+     * Optional group name (e.g. "Design tools"). Skills with the same
+     * group are drawn together, groups in order of first appearance;
+     * skills without one are drawn as before. Additive: a reader that
+     * ignores it shows the flat list.
+     */
+    val group: String? = null,
+    /**
      * Free-text proficiency e.g. Expert, Advanced, Intermediate, Beginner,
      * or a custom value. Optional — templates render gracefully when omitted.
      */

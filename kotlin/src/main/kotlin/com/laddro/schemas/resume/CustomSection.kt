@@ -25,5 +25,18 @@ enum class CustomSectionType {
 
 @Serializable
 data class CustomSectionItems(
+    /**
+     * Free map, but every app reads and writes the SAME keys, so
+     * use these and no others for what they mean:
+     *   title         the entry's name (required in practice)
+     *   organization  club, company, body or publisher it was with
+     *   city
+     *   url           optional link, as typed (renderers add https://)
+     *   startDate     MonthDate string
+     *   endDate       MonthDate string
+     *   currentlyWorking  "on" / true when still ongoing
+     *   description   HTML allowed
+     * A key outside this list is kept but drawn by no renderer.
+     */
     val fields: JsonObject? = null,
 )

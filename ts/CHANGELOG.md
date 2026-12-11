@@ -3,6 +3,15 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.18.0 — 2026-12-11
+
+### Added (resume)
+- `ActivityItem`: optional `organization`, `city`, `url`.
+- `CustomSection.items[].fields`: the shared key list every app reads and
+  writes (`title`, `organization`, `city`, `url`, `startDate`, `endDate`,
+  `currentlyWorking`, `description`), documented on the schema.
+- `SkillItem`: optional `group` (skills grouped under a title).
+
 ## 0.7.0 — 2026-06-12
 
 ### Added (cover-letter)

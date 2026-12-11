@@ -210,6 +210,13 @@ components:
       required: [skill]
       properties:
         skill: { type: string }
+        group:
+          type: string
+          description: |
+            Optional group name (e.g. "Design tools"). Skills with the same
+            group are drawn together, groups in order of first appearance;
+            skills without one are drawn as before. Additive: a reader that
+            ignores it shows the flat list.
         level:
           type: string
           description: |
@@ -308,11 +315,14 @@ components:
       type: object
       required: [activity]
       properties:
-        activity:    { type: string }
-        startDate:   { $ref: '#/components/schemas/MonthDate' }
-        endDate:     { $ref: '#/components/schemas/MonthDate', nullable: true }
-        current:     { type: boolean, default: false }
-        description: { type: string, description: HTML allowed. }
+        activity:     { type: string }
+        organization: { type: string, description: Club, charity or body it was with. }
+        city:         { type: string }
+        url:          { type: string, description: 'Optional link, as the person typed it (a scheme may be missing; renderers add https://).' }
+        startDate:    { $ref: '#/components/schemas/MonthDate' }
+        endDate:      { $ref: '#/components/schemas/MonthDate', nullable: true }
+        current:      { type: boolean, default: false }
+        description:  { type: string, description: HTML allowed. }
 
     CustomSection:
       type: object
@@ -334,6 +344,18 @@ components:
             properties:
               fields:
                 type: object
+                description: |
+                  Free map, but every app reads and writes the SAME keys, so
+                  use these and no others for what they mean:
+                    title         the entry's name (required in practice)
+                    organization  club, company, body or publisher it was with
+                    city
+                    url           optional link, as typed (renderers add https://)
+                    startDate     MonthDate string
+                    endDate       MonthDate string
+                    currentlyWorking  "on" / true when still ongoing
+                    description   HTML allowed
+                  A key outside this list is kept but drawn by no renderer.
                 additionalProperties:
                   oneOf:
                     - { type: string }

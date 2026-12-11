@@ -266,8 +266,9 @@ func (e StylingPageNumbering) Valid() bool {
 
 // ActivityItem defines model for ActivityItem.
 type ActivityItem struct {
-	Activity string `json:"activity"`
-	Current  *bool  `json:"current,omitempty"`
+	Activity string  `json:"activity"`
+	City     *string `json:"city,omitempty"`
+	Current  *bool   `json:"current,omitempty"`
 
 	// Description HTML allowed.
 	Description *string `json:"description,omitempty"`
@@ -275,8 +276,14 @@ type ActivityItem struct {
 	// EndDate Month precision (YYYY-MM), or year-only (YYYY) when the source states no month. Use null endDate + current=true for ongoing entries.
 	EndDate *MonthDate `json:"endDate,omitempty"`
 
+	// Organization Club
+	Organization *string `json:"organization,omitempty"`
+
 	// StartDate Month precision (YYYY-MM), or year-only (YYYY) when the source states no month. Use null endDate + current=true for ongoing entries.
 	StartDate *MonthDate `json:"startDate,omitempty"`
+
+	// Url Optional link, as the person typed it (a scheme may be missing; renderers add https://).
+	Url *string `json:"url,omitempty"`
 }
 
 // CertificationItem defines model for CertificationItem.
@@ -309,6 +316,17 @@ type CustomSection struct {
 	// Id Stable developer-supplied slug, used as customSectionId in storage.
 	Id    string `json:"id"`
 	Items []struct {
+		// Fields Free map, but every app reads and writes the SAME keys, so
+		// use these and no others for what they mean:
+		//   title         the entry's name (required in practice)
+		//   organization  club, company, body or publisher it was with
+		//   city
+		//   url           optional link, as typed (renderers add https://)
+		//   startDate     MonthDate string
+		//   endDate       MonthDate string
+		//   currentlyWorking  "on" / true when still ongoing
+		//   description   HTML allowed
+		// A key outside this list is kept but drawn by no renderer.
 		Fields *map[string]CustomSection_Items_Fields_AdditionalProperties `json:"fields,omitempty"`
 	} `json:"items"`
 	Title string            `json:"title"`
@@ -530,6 +548,12 @@ type ResumeLocale string
 
 // SkillItem defines model for SkillItem.
 type SkillItem struct {
+	// Group Optional group name (e.g. "Design tools"). Skills with the same
+	// group are drawn together, groups in order of first appearance;
+	// skills without one are drawn as before. Additive: a reader that
+	// ignores it shows the flat list.
+	Group *string `json:"group,omitempty"`
+
 	// Level Free-text proficiency e.g. Expert, Advanced, Intermediate, Beginner,
 	// or a custom value. Optional — templates render gracefully when omitted.
 	Level *string `json:"level,omitempty"`
