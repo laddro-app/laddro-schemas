@@ -30,4 +30,7 @@ for entry in "${SPECS[@]}"; do
   )
 done
 
+echo "Generating plan prices (go/plans/prices.gen.go)..."
+node "${REPO_ROOT}/scripts/generate-plans.mjs"
+
 echo "Done."

@@ -27,6 +27,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..");
@@ -454,3 +455,7 @@ for (const [specPath, packageName] of SPECS) {
 }
 
 console.log(`\nDone. ${totalFiles} files, ${totalTypes} declared types.`);
+
+// Plan prices are data, not an OpenAPI spec: their own generator writes
+// kotlin/.../plans/Prices.kt (and the TS + Go constants).
+execFileSync(process.execPath, [resolve(__dirname, "generate-plans.mjs")], { stdio: "inherit" });

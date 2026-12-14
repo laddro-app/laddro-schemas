@@ -26,4 +26,7 @@ for entry in "${SPECS[@]}"; do
   npx --yes openapi-typescript@latest "${spec}" -o "${out_file}"
 done
 
+echo "Generating plan prices (ts/src/plans/prices.gen.ts)..."
+node scripts/generate-plans.mjs
+
 echo "Done."

@@ -26,7 +26,12 @@ content/
   content.v1.yaml                      OpenAPI 3.1 component schemas
 bullets/
   bullets.v1.yaml                      OpenAPI 3.1 component schemas
+plans/
+  prices.v1.json                       Laddro Plus plan ids, durations, prices, trial days
+                                       (THE one place prices live; Stripe price ids stay
+                                       in laddro-backend, they are per environment)
 scripts/
+  generate-plans.mjs                   prices.v1.json -> TS + Go + Kotlin constants
   generate-ts.sh                       runs openapi-typescript
   generate-go.sh                       runs oapi-codegen
   generate-kotlin.mjs                  emits kotlinx.serialization data classes
@@ -98,6 +103,36 @@ Two deliberate choices:
 
 > Not yet published to a Maven repository. Until that is decided, the module is
 > consumed from source. See `kotlin/build.gradle.kts`.
+
+### Plan prices (every repo)
+
+```ts
+import { PLUS_PLAN_PRICES, HIGHLIGHTED_PLUS_PLAN_ID, PLUS_TRIAL_DAYS } from '@laddro-app/schemas/plans';
+```
+
+```go
+import "github.com/laddro-app/laddro-schemas/go/plans"
+p, _ := plans.FindPlusPlanPrice("plus-monthly")
+```
+
+```kotlin
+import com.laddro.schemas.plans.Prices
+```
+
+iOS reads `plans/prices.v1.json` (also in the npm package as
+`@laddro-app/schemas/json/plans/prices.json`). Amounts are minor units:
+cents, except ISK (whole kronur). To change a price: edit
+`plans/prices.v1.json`, run `node scripts/generate-plans.mjs`, then
+`node --test scripts/plans.test.mjs`.
+
+The Free and Plus feature lines (web app, marketing site, emails) live in
+`plans/features.v1.json`: final text per locale, one web icon per line.
+TS: `planFeatures`, `getPlanFeatureLines(tier, 'web' | 'email')`,
+`planFeatureText(text, lang)`; Go: `plans.Features` (`line.Text(lang)`,
+English fallback); Kotlin: `Features`. Every icon in its `icons` list needs
+its email picture at `https://cdn.laddro.com/static/email/features/<icon>@2x.png`
+(20 px shown, 40 px file, colour #0a0a0a) before it ships. Change a line
+there, regenerate, and every surface changes.
 
 ## Regenerating locally
 

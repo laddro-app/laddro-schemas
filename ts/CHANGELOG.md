@@ -3,6 +3,22 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.19.0 — 2026-12-14
+
+### Added (plans)
+- `@laddro-app/schemas/plans`: the Laddro Plus plan ids, durations,
+  per-currency prices (minor units), trial days and highlighted plan,
+  generated from `plans/prices.v1.json`. Ships ESM and CommonJS (the backend
+  is CommonJS on Node 21), typed for `moduleResolution: node` via
+  `typesVersions`.
+- `@laddro-app/schemas/json/plans/prices.json`: the source JSON as is (iOS).
+- Same constants for Go (`go/plans`) and Kotlin (`com.laddro.schemas.plans`).
+- Plan feature lines: `planFeatures` (Free and Plus, final text in 21
+  locales, one web icon per line), `getPlanFeatureLines(tier, 'web' | 'email')`,
+  `planFeatureText(text, lang)` with English fallback, generated from
+  `plans/features.v1.json`; Go `plans.Features` (`line.Text(lang)`), Kotlin
+  `Features`, and `@laddro-app/schemas/json/plans/features.json`.
+
 ## 0.18.0 — 2026-12-11
 
 ### Added (resume)

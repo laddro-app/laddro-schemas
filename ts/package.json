@@ -1,7 +1,7 @@
 {
   "name": "@laddro-app/schemas",
-  "version": "0.18.0",
-  "description": "Shared OpenAPI 3.1 schemas for Laddro APIs (resume, cover letter, tailor, skills, content, bullets, inbox).",
+  "version": "0.19.0",
+  "description": "Shared OpenAPI 3.1 schemas for Laddro APIs (resume, cover letter, tailor, skills, content, bullets, inbox) and the Laddro Plus plan prices and feature lines.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -39,6 +39,12 @@
       "types": "./dist/inbox.gen.d.ts",
       "default": "./dist/inbox.gen.js"
     },
+    "./plans": {
+      "types": "./dist/plans/index.d.ts",
+      "import": "./dist/plans/index.js",
+      "require": "./dist/cjs/plans/index.js",
+      "default": "./dist/plans/index.js"
+    },
     "./json/resume": {
       "types": "./dist/json/resume.d.ts",
       "default": "./dist/json/resume.js"
@@ -48,7 +54,9 @@
       "default": "./dist/json/cover-letter.js"
     },
     "./json/resume.schema.json": "./dist/json/resume.schema.json",
-    "./json/cover-letter.schema.json": "./dist/json/cover-letter.schema.json"
+    "./json/cover-letter.schema.json": "./dist/json/cover-letter.schema.json",
+    "./json/plans/prices.json": "./dist/json/plans/prices.json",
+    "./json/plans/features.json": "./dist/json/plans/features.json"
   },
   "files": [
     "dist"
@@ -60,8 +68,11 @@
   "scripts": {
     "generate": "bash ../scripts/generate-ts.sh && npm run generate:json",
     "generate:json": "node ../scripts/generate-json-schema.mjs",
-    "build": "tsc -p tsconfig.json && npm run generate:json",
-    "prepublishOnly": "npm run generate && npm run build"
+    "build": "tsc -p tsconfig.json && npm run build:cjs && npm run generate:json && npm run build:plans-json",
+    "prepublishOnly": "npm run generate && npm run build",
+    "build:cjs": "tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'}) + '\\n')\"",
+    "build:plans-json": "node -e \"const f=require('fs');f.mkdirSync('dist/json/plans',{recursive:true});f.copyFileSync('../plans/prices.v1.json','dist/json/plans/prices.json');f.copyFileSync('../plans/features.v1.json','dist/json/plans/features.json')\"",
+    "test": "node --test ../scripts/plans.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
@@ -74,5 +85,12 @@
     "type": "git",
     "url": "git+https://github.com/laddro-app/laddro-schemas.git",
     "directory": "ts"
+  },
+  "typesVersions": {
+    "*": {
+      "plans": [
+        "./dist/plans/index.d.ts"
+      ]
+    }
   }
 }

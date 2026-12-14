@@ -1,0 +1,27 @@
+{
+  "$comment": "Laddro Plus prices: the ONE source for every repo (backend, web, marketing, career-api, Android, iOS). Edit here, then run `node scripts/generate-plans.mjs` (also run by generate-ts.sh / generate-go.sh / generate-kotlin.mjs). Amounts are in the backend's minor units: cents for every currency except ISK, which is whole kronur (see zeroDecimalCurrencies). Stripe price ids are NOT here: they are per environment and stay in laddro-backend's plan constants. Checkout settles in settlementCurrency only; the other currencies are display prices (Stripe localises for the buyer).",
+  "version": 1,
+  "productName": "Laddro Plus",
+  "settlementCurrency": "eur",
+  "trialDays": 7,
+  "highlightedPlanId": "plus-quarterly",
+  "currencies": ["eur", "gbp", "sek", "nok", "dkk", "pln", "czk", "huf", "ron", "bgn", "chf", "isk"],
+  "zeroDecimalCurrencies": ["isk"],
+  "plans": [
+    {
+      "id": "plus-monthly",
+      "durationInMonths": 1,
+      "prices": { "eur": 2499, "gbp": 2199, "sek": 28900, "nok": 29900, "dkk": 18900, "pln": 11499, "czk": 62900, "huf": 999000, "ron": 12300, "bgn": 4899, "chf": 2490, "isk": 3490 }
+    },
+    {
+      "id": "plus-quarterly",
+      "durationInMonths": 3,
+      "prices": { "eur": 4999, "gbp": 4399, "sek": 57900, "nok": 59900, "dkk": 37900, "pln": 22999, "czk": 124900, "huf": 1999000, "ron": 24900, "bgn": 9799, "chf": 4990, "isk": 6990 }
+    },
+    {
+      "id": "plus-yearly",
+      "durationInMonths": 12,
+      "prices": { "eur": 9999, "gbp": 8799, "sek": 115900, "nok": 119900, "dkk": 74900, "pln": 45999, "czk": 249900, "huf": 3999000, "ron": 49900, "bgn": 19599, "chf": 9990, "isk": 13990 }
+    }
+  ]
+}
