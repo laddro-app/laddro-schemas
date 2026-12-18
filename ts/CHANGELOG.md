@@ -3,6 +3,16 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.20.0 — 2026-12-17
+
+### Added (inbox)
+- Reminder kinds for the inbox and push: `tracker.interview_tomorrow`,
+  `tracker.interview_outcome`, `tracker.prepare_unfinished`,
+  `tracker.did_you_apply`, `engagement.resume_stale`. Each row names its
+  overview reminder in `routeParams.reminderId`.
+- `tracker.followup_due` (the overview's "no news") takes optional `role`
+  and `weeks`.
+
 ## 0.19.0 — 2026-12-14
 
 ### Added (plans)

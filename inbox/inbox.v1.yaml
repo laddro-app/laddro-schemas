@@ -77,12 +77,17 @@ components:
         - tracker.followup_due
         - tracker.status_changed
         - tracker.deadline_approaching
+        - tracker.interview_tomorrow
+        - tracker.interview_outcome
+        - tracker.prepare_unfinished
+        - tracker.did_you_apply
         # engagement
         - engagement.onboarding_incomplete
         - engagement.first_resume_incomplete
         - engagement.inactivity_nudge
         - engagement.weekly_tip
         - engagement.linkedin_update_reminder
+        - engagement.resume_stale
         # legal
         - legal.terms_updated
         - legal.privacy_updated
@@ -143,12 +148,17 @@ components:
         - $ref: '#/components/schemas/Event_TrackerInterviewScheduled'
         - $ref: '#/components/schemas/Event_TrackerFollowupDue'
         - $ref: '#/components/schemas/Event_TrackerStatusChanged'
+        - $ref: '#/components/schemas/Event_TrackerInterviewTomorrow'
+        - $ref: '#/components/schemas/Event_TrackerInterviewOutcome'
+        - $ref: '#/components/schemas/Event_TrackerPrepareUnfinished'
+        - $ref: '#/components/schemas/Event_TrackerDidYouApply'
         - $ref: '#/components/schemas/Event_TrackerDeadlineApproaching'
         - $ref: '#/components/schemas/Event_EngagementOnboardingIncomplete'
         - $ref: '#/components/schemas/Event_EngagementFirstResumeIncomplete'
         - $ref: '#/components/schemas/Event_EngagementInactivityNudge'
         - $ref: '#/components/schemas/Event_EngagementWeeklyTip'
         - $ref: '#/components/schemas/Event_EngagementLinkedinUpdateReminder'
+        - $ref: '#/components/schemas/Event_EngagementResumeStale'
         - $ref: '#/components/schemas/Event_LegalTermsUpdated'
         - $ref: '#/components/schemas/Event_LegalPrivacyUpdated'
         - $ref: '#/components/schemas/Event_LegalCookieUpdated'
@@ -872,10 +882,112 @@ components:
             params:
               type: object
               required: [company, days]
+              description: >
+                The overview's "no news" reminder (reminder id
+                `no-news:<applicationId>@<day>` in routeParams.reminderId).
               properties:
                 company:
                   type: string
+                role:
+                  type: string
                 days:
+                  type: string
+                  description: Whole days without news.
+                weeks:
+                  type: string
+                  description: Whole weeks without news (what the copy says).
+              additionalProperties: false
+
+    Event_TrackerInterviewTomorrow:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.interview_tomorrow]
+            params:
+              type: object
+              required: [company, role, interviewAt]
+              description: >
+                The day before an interview, with the interview_tomorrow email. routeParams carry reminderId (`interview-soon:<eventId>`), applicationId, applicationShortId, eventId, eventShortId.
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+                interviewAt:
+                  type: string
+                  description: Formatted in the person's language and zone, e.g. "Tuesday 16 December, 10:00 (CET)".
+              additionalProperties: false
+
+    Event_TrackerInterviewOutcome:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.interview_outcome]
+            params:
+              type: object
+              required: [company, role]
+              description: >
+                The day after an interview, with the interview_followup email: "how did it go?". routeParams as interview_tomorrow, reminderId `interview-outcome:<eventId>`.
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+              additionalProperties: false
+
+    Event_TrackerPrepareUnfinished:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.prepare_unfinished]
+            params:
+              type: object
+              required: [company, role, done, total]
+              description: >
+                An interview in 2 to 3 days whose prep is not finished. routeParams as interview_tomorrow, reminderId `prepare-unfinished:<eventId>`.
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+                done:
+                  type: string
+                  description: Steps done, as a string.
+                total:
+                  type: string
+                  description: Steps in all, as a string.
+              additionalProperties: false
+
+    Event_TrackerDidYouApply:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.did_you_apply]
+            params:
+              type: object
+              required: [company, role]
+              description: >
+                A job saved with a resume made for it, not applied to yet. routeParams carry reminderId (`did-you-apply:<applicationId>`), applicationId, applicationShortId.
+              properties:
+                company:
+                  type: string
+                role:
                   type: string
               additionalProperties: false
 
@@ -979,6 +1091,26 @@ components:
               enum: [engagement.weekly_tip]
             params:
               type: object
+              additionalProperties: false
+
+    Event_EngagementResumeStale:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [engagement.resume_stale]
+            params:
+              type: object
+              required: [days]
+              description: >
+                The main resume untouched for 45 days or more while the search is active. routeParams carry reminderId (`resume-stale:<resumeId>@<day>`), resumeId, resumeShortId.
+              properties:
+                days:
+                  type: string
+                  description: Whole days since the last edit.
               additionalProperties: false
 
     Event_EngagementLinkedinUpdateReminder:

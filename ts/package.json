@@ -1,6 +1,6 @@
 {
   "name": "@laddro-app/schemas",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "Shared OpenAPI 3.1 schemas for Laddro APIs (resume, cover letter, tailor, skills, content, bullets, inbox) and the Laddro Plus plan prices and feature lines.",
   "license": "MIT",
   "type": "module",
