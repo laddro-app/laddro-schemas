@@ -252,6 +252,24 @@ func (e CoverLetterStylingLetterFormat) Valid() bool {
 	}
 }
 
+// Defines values for CoverLetterStylingPageSize.
+const (
+	A4     CoverLetterStylingPageSize = "A4"
+	LETTER CoverLetterStylingPageSize = "LETTER"
+)
+
+// Valid indicates whether the value is a known member of the CoverLetterStylingPageSize enum.
+func (e CoverLetterStylingPageSize) Valid() bool {
+	switch e {
+	case A4:
+		return true
+	case LETTER:
+		return true
+	default:
+		return false
+	}
+}
+
 // CoverLetter defines model for CoverLetter.
 type CoverLetter struct {
 	Completeness *int                `json:"completeness,omitempty"`
@@ -453,6 +471,14 @@ type CoverLetterStyling struct {
 	LineHeight   *float32                        `json:"lineHeight,omitempty"`
 	Margin       *float32                        `json:"margin,omitempty"`
 
+	// PageSize Paper size the document is drawn on. `A4` (210 x 297 mm) or
+	// `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+	// so documents saved before this field existed keep rendering as
+	// they did. New documents start on `LETTER` for people in the US
+	// and Canada. Clients read the list from the renderer catalog
+	// (`PAGE_SIZES`) rather than hardcoding it.
+	PageSize *CoverLetterStylingPageSize `json:"pageSize,omitempty"`
+
 	// Space Vertical rhythm knob, in points — the same field as
 	// `resume.v1.yaml#/components/schemas/Styling/properties/space`,
 	// read through the same fold (`applyStylingToTemplate` in the
@@ -485,6 +511,14 @@ type CoverLetterStyling struct {
 // Clients MUST read the available formats and their labels from the
 // renderer catalog rather than hardcoding this list.
 type CoverLetterStylingLetterFormat string
+
+// CoverLetterStylingPageSize Paper size the document is drawn on. `A4` (210 x 297 mm) or
+// `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+// so documents saved before this field existed keep rendering as
+// they did. New documents start on `LETTER` for people in the US
+// and Canada. Clients read the list from the renderer catalog
+// (`PAGE_SIZES`) rather than hardcoding it.
+type CoverLetterStylingPageSize string
 
 // GenerationUsage Per-call usage block returned by ai-core for any LLM-backed endpoint.
 // Centralised in the cover-letter spec because that's the first place

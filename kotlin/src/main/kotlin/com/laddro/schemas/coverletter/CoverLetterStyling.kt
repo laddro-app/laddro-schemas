@@ -57,6 +57,15 @@ data class CoverLetterStyling(
      * renderer catalog rather than hardcoding this list.
      */
     val letterFormat: CoverLetterStylingLetterFormat? = null,
+    /**
+     * Paper size the document is drawn on. `A4` (210 x 297 mm) or
+     * `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+     * so documents saved before this field existed keep rendering as
+     * they did. New documents start on `LETTER` for people in the US
+     * and Canada. Clients read the list from the renderer catalog
+     * (`PAGE_SIZES`) rather than hardcoding it.
+     */
+    val pageSize: CoverLetterStylingPageSize? = null,
 )
 
 /**
@@ -87,4 +96,18 @@ enum class CoverLetterStylingLetterFormat {
     @SerialName("uk") UK,
     @SerialName("de") DE,
     @SerialName("fr") FR,
+}
+
+/**
+ * Paper size the document is drawn on. `A4` (210 x 297 mm) or
+ * `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+ * so documents saved before this field existed keep rendering as
+ * they did. New documents start on `LETTER` for people in the US
+ * and Canada. Clients read the list from the renderer catalog
+ * (`PAGE_SIZES`) rather than hardcoding it.
+ */
+@Serializable
+enum class CoverLetterStylingPageSize {
+    @SerialName("A4") A4,
+    @SerialName("LETTER") LETTER,
 }

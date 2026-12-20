@@ -194,6 +194,16 @@ components:
 
             Clients MUST read the available formats and their labels from the
             renderer catalog rather than hardcoding this list.
+        pageSize:
+          type: string
+          enum: [A4, LETTER]
+          description: |
+            Paper size the document is drawn on. `A4` (210 x 297 mm) or
+            `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+            so documents saved before this field existed keep rendering as
+            they did. New documents start on `LETTER` for people in the US
+            and Canada. Clients read the list from the renderer catalog
+            (`PAGE_SIZES`) rather than hardcoding it.
 
     # =================================================================
     # Cover Letter Generation API — request / response for ai-core

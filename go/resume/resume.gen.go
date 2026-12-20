@@ -264,6 +264,24 @@ func (e StylingPageNumbering) Valid() bool {
 	}
 }
 
+// Defines values for StylingPageSize.
+const (
+	A4     StylingPageSize = "A4"
+	LETTER StylingPageSize = "LETTER"
+)
+
+// Valid indicates whether the value is a known member of the StylingPageSize enum.
+func (e StylingPageSize) Valid() bool {
+	switch e {
+	case A4:
+		return true
+	case LETTER:
+		return true
+	default:
+		return false
+	}
+}
+
 // ActivityItem defines model for ActivityItem.
 type ActivityItem struct {
 	Activity string  `json:"activity"`
@@ -624,6 +642,14 @@ type Styling struct {
 	// shows "1/3"; `page` shows "Page 1".
 	PageNumbering *StylingPageNumbering `json:"pageNumbering,omitempty"`
 
+	// PageSize Paper size the document is drawn on. `A4` (210 x 297 mm) or
+	// `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+	// so documents saved before this field existed keep rendering as
+	// they did. New documents start on `LETTER` for people in the US
+	// and Canada. Clients read the list from the renderer catalog
+	// (`PAGE_SIZES`) rather than hardcoding it.
+	PageSize *StylingPageSize `json:"pageSize,omitempty"`
+
 	// Photo Profile photo URL. Templates that support photos render it; others ignore.
 	Photo *string `json:"photo,omitempty"`
 
@@ -656,6 +682,14 @@ type Styling struct {
 // StylingPageNumbering Pagination style. `none` hides numbers; `simple` shows "1"; `fraction`
 // shows "1/3"; `page` shows "Page 1".
 type StylingPageNumbering string
+
+// StylingPageSize Paper size the document is drawn on. `A4` (210 x 297 mm) or
+// `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+// so documents saved before this field existed keep rendering as
+// they did. New documents start on `LETTER` for people in the US
+// and Canada. Clients read the list from the renderer catalog
+// (`PAGE_SIZES`) rather than hardcoding it.
+type StylingPageSize string
 
 // SummarySection defines model for SummarySection.
 type SummarySection struct {

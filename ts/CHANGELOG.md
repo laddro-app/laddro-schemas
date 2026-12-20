@@ -3,6 +3,24 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.21.0 — 2026-12-19
+
+### Added (resume, cover letter)
+- `Styling.pageSize` and `CoverLetterStyling.pageSize`: `A4 | LETTER`, the
+  paper the document is drawn on. Optional; absent means `A4`.
+
+### Added (inbox)
+- Job search email import kinds for the inbox and push:
+  `tracker.email_import_finished` and `tracker.email_import_partial`
+  (`applications`, `interviews`), `tracker.email_import_failed`,
+  `tracker.email_interview` and `tracker.email_offer` (`company`, `role`),
+  `tracker.email_daily_summary` (`count`). Result rows carry
+  `routeParams.runId`; interview and offer rows `applicationId`,
+  `applicationShortId` and `itemId` (Undo).
+- `tracker.offer_deadline` (`company`, `role`, `respondBy`, `days`): an
+  offer's "Respond by" date is 2 days away or today. `routeParams` carry
+  `reminderId`, `applicationId`, `applicationShortId`.
+
 ## 0.20.0 — 2026-12-17
 
 ### Added (inbox)

@@ -83,6 +83,15 @@ data class Styling(
      * shows "1/3"; `page` shows "Page 1".
      */
     val pageNumbering: StylingPageNumbering? = null,
+    /**
+     * Paper size the document is drawn on. `A4` (210 x 297 mm) or
+     * `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+     * so documents saved before this field existed keep rendering as
+     * they did. New documents start on `LETTER` for people in the US
+     * and Canada. Clients read the list from the renderer catalog
+     * (`PAGE_SIZES`) rather than hardcoding it.
+     */
+    val pageSize: StylingPageSize? = null,
 )
 
 /**
@@ -95,4 +104,18 @@ enum class StylingPageNumbering {
     @SerialName("simple") SIMPLE,
     @SerialName("fraction") FRACTION,
     @SerialName("page") PAGE,
+}
+
+/**
+ * Paper size the document is drawn on. `A4` (210 x 297 mm) or
+ * `LETTER` (US Letter, 8.5 x 11 in). Optional; absent means `A4`,
+ * so documents saved before this field existed keep rendering as
+ * they did. New documents start on `LETTER` for people in the US
+ * and Canada. Clients read the list from the renderer catalog
+ * (`PAGE_SIZES`) rather than hardcoding it.
+ */
+@Serializable
+enum class StylingPageSize {
+    @SerialName("A4") A4,
+    @SerialName("LETTER") LETTER,
 }
