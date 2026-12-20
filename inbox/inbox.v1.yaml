@@ -81,6 +81,13 @@ components:
         - tracker.interview_outcome
         - tracker.prepare_unfinished
         - tracker.did_you_apply
+        - tracker.offer_deadline
+        - tracker.email_import_finished
+        - tracker.email_import_partial
+        - tracker.email_import_failed
+        - tracker.email_interview
+        - tracker.email_offer
+        - tracker.email_daily_summary
         # engagement
         - engagement.onboarding_incomplete
         - engagement.first_resume_incomplete
@@ -152,6 +159,13 @@ components:
         - $ref: '#/components/schemas/Event_TrackerInterviewOutcome'
         - $ref: '#/components/schemas/Event_TrackerPrepareUnfinished'
         - $ref: '#/components/schemas/Event_TrackerDidYouApply'
+        - $ref: '#/components/schemas/Event_TrackerOfferDeadline'
+        - $ref: '#/components/schemas/Event_TrackerEmailImportFinished'
+        - $ref: '#/components/schemas/Event_TrackerEmailImportPartial'
+        - $ref: '#/components/schemas/Event_TrackerEmailImportFailed'
+        - $ref: '#/components/schemas/Event_TrackerEmailInterview'
+        - $ref: '#/components/schemas/Event_TrackerEmailOffer'
+        - $ref: '#/components/schemas/Event_TrackerEmailDailySummary'
         - $ref: '#/components/schemas/Event_TrackerDeadlineApproaching'
         - $ref: '#/components/schemas/Event_EngagementOnboardingIncomplete'
         - $ref: '#/components/schemas/Event_EngagementFirstResumeIncomplete'
@@ -970,6 +984,33 @@ components:
                   description: Steps in all, as a string.
               additionalProperties: false
 
+    Event_TrackerOfferDeadline:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.offer_deadline]
+            params:
+              type: object
+              required: [company, role, respondBy, days]
+              description: >
+                An offer whose "Respond by" date is 2 days away or today, told in the person's morning. routeParams carry reminderId (`offer-deadline:<applicationId>@<respondBy>`), applicationId, applicationShortId. Actions: accept, decline, more-time (the agent drafts the reply).
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+                respondBy:
+                  type: string
+                  description: The date, written in the person's language ("Tuesday 22 December").
+                days:
+                  type: string
+                  description: Whole days left, "0" on the day itself.
+              additionalProperties: false
+
     Event_TrackerDidYouApply:
       allOf:
         - $ref: '#/components/schemas/BaseEvent'
@@ -989,6 +1030,128 @@ components:
                   type: string
                 role:
                   type: string
+              additionalProperties: false
+
+    Event_TrackerEmailImportFinished:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_import_finished]
+            params:
+              type: object
+              required: [applications, interviews]
+              description: >
+                The first job email import finished (push + inbox, with the email_import_result email). routeParams carry runId (GET /email-import/runs/:runId/summary).
+              properties:
+                applications:
+                  type: string
+                  description: Applications the import added.
+                interviews:
+                  type: string
+                  description: Interviews the import added.
+              additionalProperties: false
+
+    Event_TrackerEmailImportPartial:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_import_partial]
+            params:
+              type: object
+              required: [applications, interviews]
+              description: >
+                The first job email import stopped short (some emails could not be read, or the day's cap): what it added stays, Retry goes on. routeParams carry runId (POST /email-import/runs/:runId/retry).
+              properties:
+                applications:
+                  type: string
+                interviews:
+                  type: string
+              additionalProperties: false
+
+    Event_TrackerEmailImportFailed:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_import_failed]
+            params:
+              type: object
+              description: >
+                The first job email import failed (mailbox access lost or the provider kept failing). routeParams carry runId (Retry, or connect again).
+              properties: {}
+              additionalProperties: false
+
+    Event_TrackerEmailInterview:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_interview]
+            params:
+              type: object
+              required: [company, role]
+              description: >
+                The email sync found an interview invite (told at once). routeParams carry applicationId, applicationShortId, itemId (POST /email-import/items/:itemId/undo).
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+              additionalProperties: false
+
+    Event_TrackerEmailOffer:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_offer]
+            params:
+              type: object
+              required: [company, role]
+              description: >
+                The email sync found an offer (told at once). routeParams as tracker.email_interview.
+              properties:
+                company:
+                  type: string
+                role:
+                  type: string
+              additionalProperties: false
+
+    Event_TrackerEmailDailySummary:
+      allOf:
+        - $ref: '#/components/schemas/BaseEvent'
+        - type: object
+          required: [kind, params]
+          properties:
+            kind:
+              type: string
+              enum: [tracker.email_daily_summary]
+            params:
+              type: object
+              required: [count]
+              description: >
+                Once a day (18:00 in the person's zone): what the email sync added since the last one, other than interviews and offers (those are told at once).
+              properties:
+                count:
+                  type: string
+                  description: Job emails read into Laddro.
               additionalProperties: false
 
     Event_TrackerStatusChanged:

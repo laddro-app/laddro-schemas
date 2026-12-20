@@ -904,6 +904,96 @@ func (e EventTrackerDidYouApplyKind) Valid() bool {
 	}
 }
 
+// Defines values for EventTrackerEmailDailySummaryKind.
+const (
+	EventTrackerEmailDailySummaryKindTrackerEmailDailySummary EventTrackerEmailDailySummaryKind = "tracker.email_daily_summary"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailDailySummaryKind enum.
+func (e EventTrackerEmailDailySummaryKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailDailySummaryKindTrackerEmailDailySummary:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerEmailImportFailedKind.
+const (
+	EventTrackerEmailImportFailedKindTrackerEmailImportFailed EventTrackerEmailImportFailedKind = "tracker.email_import_failed"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailImportFailedKind enum.
+func (e EventTrackerEmailImportFailedKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailImportFailedKindTrackerEmailImportFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerEmailImportFinishedKind.
+const (
+	EventTrackerEmailImportFinishedKindTrackerEmailImportFinished EventTrackerEmailImportFinishedKind = "tracker.email_import_finished"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailImportFinishedKind enum.
+func (e EventTrackerEmailImportFinishedKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailImportFinishedKindTrackerEmailImportFinished:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerEmailImportPartialKind.
+const (
+	EventTrackerEmailImportPartialKindTrackerEmailImportPartial EventTrackerEmailImportPartialKind = "tracker.email_import_partial"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailImportPartialKind enum.
+func (e EventTrackerEmailImportPartialKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailImportPartialKindTrackerEmailImportPartial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerEmailInterviewKind.
+const (
+	EventTrackerEmailInterviewKindTrackerEmailInterview EventTrackerEmailInterviewKind = "tracker.email_interview"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailInterviewKind enum.
+func (e EventTrackerEmailInterviewKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailInterviewKindTrackerEmailInterview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerEmailOfferKind.
+const (
+	EventTrackerEmailOfferKindTrackerEmailOffer EventTrackerEmailOfferKind = "tracker.email_offer"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerEmailOfferKind enum.
+func (e EventTrackerEmailOfferKind) Valid() bool {
+	switch e {
+	case EventTrackerEmailOfferKindTrackerEmailOffer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EventTrackerFollowupDueKind.
 const (
 	EventTrackerFollowupDueKindTrackerFollowupDue EventTrackerFollowupDueKind = "tracker.followup_due"
@@ -958,6 +1048,21 @@ const (
 func (e EventTrackerInterviewTomorrowKind) Valid() bool {
 	switch e {
 	case EventTrackerInterviewTomorrowKindTrackerInterviewTomorrow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EventTrackerOfferDeadlineKind.
+const (
+	EventTrackerOfferDeadlineKindTrackerOfferDeadline EventTrackerOfferDeadlineKind = "tracker.offer_deadline"
+)
+
+// Valid indicates whether the value is a known member of the EventTrackerOfferDeadlineKind enum.
+func (e EventTrackerOfferDeadlineKind) Valid() bool {
+	switch e {
+	case EventTrackerOfferDeadlineKindTrackerOfferDeadline:
 		return true
 	default:
 		return false
@@ -1050,10 +1155,17 @@ const (
 	InboxKindTrackerApplicationReminder       InboxKind = "tracker.application_reminder"
 	InboxKindTrackerDeadlineApproaching       InboxKind = "tracker.deadline_approaching"
 	InboxKindTrackerDidYouApply               InboxKind = "tracker.did_you_apply"
+	InboxKindTrackerEmailDailySummary         InboxKind = "tracker.email_daily_summary"
+	InboxKindTrackerEmailImportFailed         InboxKind = "tracker.email_import_failed"
+	InboxKindTrackerEmailImportFinished       InboxKind = "tracker.email_import_finished"
+	InboxKindTrackerEmailImportPartial        InboxKind = "tracker.email_import_partial"
+	InboxKindTrackerEmailInterview            InboxKind = "tracker.email_interview"
+	InboxKindTrackerEmailOffer                InboxKind = "tracker.email_offer"
 	InboxKindTrackerFollowupDue               InboxKind = "tracker.followup_due"
 	InboxKindTrackerInterviewOutcome          InboxKind = "tracker.interview_outcome"
 	InboxKindTrackerInterviewScheduled        InboxKind = "tracker.interview_scheduled"
 	InboxKindTrackerInterviewTomorrow         InboxKind = "tracker.interview_tomorrow"
+	InboxKindTrackerOfferDeadline             InboxKind = "tracker.offer_deadline"
 	InboxKindTrackerPrepareUnfinished         InboxKind = "tracker.prepare_unfinished"
 	InboxKindTrackerStatusChanged             InboxKind = "tracker.status_changed"
 )
@@ -1169,6 +1281,18 @@ func (e InboxKind) Valid() bool {
 		return true
 	case InboxKindTrackerDidYouApply:
 		return true
+	case InboxKindTrackerEmailDailySummary:
+		return true
+	case InboxKindTrackerEmailImportFailed:
+		return true
+	case InboxKindTrackerEmailImportFinished:
+		return true
+	case InboxKindTrackerEmailImportPartial:
+		return true
+	case InboxKindTrackerEmailInterview:
+		return true
+	case InboxKindTrackerEmailOffer:
+		return true
 	case InboxKindTrackerFollowupDue:
 		return true
 	case InboxKindTrackerInterviewOutcome:
@@ -1176,6 +1300,8 @@ func (e InboxKind) Valid() bool {
 	case InboxKindTrackerInterviewScheduled:
 		return true
 	case InboxKindTrackerInterviewTomorrow:
+		return true
+	case InboxKindTrackerOfferDeadline:
 		return true
 	case InboxKindTrackerPrepareUnfinished:
 		return true
@@ -2075,6 +2201,114 @@ type EventTrackerDidYouApply struct {
 // EventTrackerDidYouApplyKind defines model for EventTrackerDidYouApply.Kind.
 type EventTrackerDidYouApplyKind string
 
+// EventTrackerEmailDailySummary defines model for Event_TrackerEmailDailySummary.
+type EventTrackerEmailDailySummary struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                           `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailDailySummaryKind `json:"kind"`
+
+	// Params Once a day (18:00 in the person's zone): what the email sync added since the last one, other than interviews and offers (those are told at once).
+	Params struct {
+		// Count Job emails read into Laddro.
+		Count string `json:"count"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerEmailDailySummaryKind defines model for EventTrackerEmailDailySummary.Kind.
+type EventTrackerEmailDailySummaryKind string
+
+// EventTrackerEmailImportFailed defines model for Event_TrackerEmailImportFailed.
+type EventTrackerEmailImportFailed struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                           `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailImportFailedKind `json:"kind"`
+
+	// Params The first job email import failed (mailbox access lost or the provider kept failing). routeParams carry runId (Retry, or connect again).
+	Params      map[string]interface{} `json:"params"`
+	RouteParams *map[string]string     `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID     `json:"userId"`
+}
+
+// EventTrackerEmailImportFailedKind defines model for EventTrackerEmailImportFailed.Kind.
+type EventTrackerEmailImportFailedKind string
+
+// EventTrackerEmailImportFinished defines model for Event_TrackerEmailImportFinished.
+type EventTrackerEmailImportFinished struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                             `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailImportFinishedKind `json:"kind"`
+
+	// Params The first job email import finished (push + inbox, with the email_import_result email). routeParams carry runId (GET /email-import/runs/:runId/summary).
+	Params struct {
+		// Applications Applications the import added.
+		Applications string `json:"applications"`
+
+		// Interviews Interviews the import added.
+		Interviews string `json:"interviews"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerEmailImportFinishedKind defines model for EventTrackerEmailImportFinished.Kind.
+type EventTrackerEmailImportFinishedKind string
+
+// EventTrackerEmailImportPartial defines model for Event_TrackerEmailImportPartial.
+type EventTrackerEmailImportPartial struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                            `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailImportPartialKind `json:"kind"`
+
+	// Params The first job email import stopped short (some emails could not be read, or the day's cap): what it added stays, Retry goes on. routeParams carry runId (POST /email-import/runs/:runId/retry).
+	Params struct {
+		Applications string `json:"applications"`
+		Interviews   string `json:"interviews"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerEmailImportPartialKind defines model for EventTrackerEmailImportPartial.Kind.
+type EventTrackerEmailImportPartialKind string
+
+// EventTrackerEmailInterview defines model for Event_TrackerEmailInterview.
+type EventTrackerEmailInterview struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                        `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailInterviewKind `json:"kind"`
+
+	// Params The email sync found an interview invite (told at once). routeParams carry applicationId, applicationShortId, itemId (POST /email-import/items/:itemId/undo).
+	Params struct {
+		Company string `json:"company"`
+		Role    string `json:"role"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerEmailInterviewKind defines model for EventTrackerEmailInterview.Kind.
+type EventTrackerEmailInterviewKind string
+
+// EventTrackerEmailOffer defines model for Event_TrackerEmailOffer.
+type EventTrackerEmailOffer struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                    `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerEmailOfferKind `json:"kind"`
+
+	// Params The email sync found an offer (told at once). routeParams as tracker.email_interview.
+	Params struct {
+		Company string `json:"company"`
+		Role    string `json:"role"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerEmailOfferKind defines model for EventTrackerEmailOffer.Kind.
+type EventTrackerEmailOfferKind string
+
 // EventTrackerFollowupDue defines model for Event_TrackerFollowupDue.
 type EventTrackerFollowupDue struct {
 	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
@@ -2155,6 +2389,30 @@ type EventTrackerInterviewTomorrow struct {
 
 // EventTrackerInterviewTomorrowKind defines model for EventTrackerInterviewTomorrow.Kind.
 type EventTrackerInterviewTomorrowKind string
+
+// EventTrackerOfferDeadline defines model for Event_TrackerOfferDeadline.
+type EventTrackerOfferDeadline struct {
+	// AggregationKey Optional grouping key on the envelope (never a param). When set, repeat events carrying the same key collapse into a single live inbox row (UPSERT) instead of appending a new one. Leave unset for normal one-shot kinds. The per-kind docs below already reference this field; it was documented but never declared.
+	AggregationKey *string                       `json:"aggregationKey,omitempty"`
+	Kind           EventTrackerOfferDeadlineKind `json:"kind"`
+
+	// Params An offer whose "Respond by" date is 2 days away or today, told in the person's morning. routeParams carry reminderId (`offer-deadline:<applicationId>@<respondBy>`), applicationId, applicationShortId. Actions: accept, decline, more-time (the agent drafts the reply).
+	Params struct {
+		Company string `json:"company"`
+
+		// Days Whole days left, "0" on the day itself.
+		Days string `json:"days"`
+
+		// RespondBy The date, written in the person's language ("Tuesday 22 December").
+		RespondBy string `json:"respondBy"`
+		Role      string `json:"role"`
+	} `json:"params"`
+	RouteParams *map[string]string `json:"routeParams,omitempty"`
+	UserId      openapi_types.UUID `json:"userId"`
+}
+
+// EventTrackerOfferDeadlineKind defines model for EventTrackerOfferDeadline.Kind.
+type EventTrackerOfferDeadlineKind string
 
 // EventTrackerPrepareUnfinished defines model for Event_TrackerPrepareUnfinished.
 type EventTrackerPrepareUnfinished struct {
@@ -3179,6 +3437,188 @@ func (t *InboxEventInput) FromEventTrackerDidYouApply(v EventTrackerDidYouApply)
 
 // MergeEventTrackerDidYouApply performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerDidYouApply
 func (t *InboxEventInput) MergeEventTrackerDidYouApply(v EventTrackerDidYouApply) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerOfferDeadline returns the union data inside the InboxEventInput as a EventTrackerOfferDeadline
+func (t InboxEventInput) AsEventTrackerOfferDeadline() (EventTrackerOfferDeadline, error) {
+	var body EventTrackerOfferDeadline
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerOfferDeadline overwrites any union data inside the InboxEventInput as the provided EventTrackerOfferDeadline
+func (t *InboxEventInput) FromEventTrackerOfferDeadline(v EventTrackerOfferDeadline) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerOfferDeadline performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerOfferDeadline
+func (t *InboxEventInput) MergeEventTrackerOfferDeadline(v EventTrackerOfferDeadline) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailImportFinished returns the union data inside the InboxEventInput as a EventTrackerEmailImportFinished
+func (t InboxEventInput) AsEventTrackerEmailImportFinished() (EventTrackerEmailImportFinished, error) {
+	var body EventTrackerEmailImportFinished
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailImportFinished overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailImportFinished
+func (t *InboxEventInput) FromEventTrackerEmailImportFinished(v EventTrackerEmailImportFinished) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailImportFinished performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailImportFinished
+func (t *InboxEventInput) MergeEventTrackerEmailImportFinished(v EventTrackerEmailImportFinished) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailImportPartial returns the union data inside the InboxEventInput as a EventTrackerEmailImportPartial
+func (t InboxEventInput) AsEventTrackerEmailImportPartial() (EventTrackerEmailImportPartial, error) {
+	var body EventTrackerEmailImportPartial
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailImportPartial overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailImportPartial
+func (t *InboxEventInput) FromEventTrackerEmailImportPartial(v EventTrackerEmailImportPartial) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailImportPartial performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailImportPartial
+func (t *InboxEventInput) MergeEventTrackerEmailImportPartial(v EventTrackerEmailImportPartial) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailImportFailed returns the union data inside the InboxEventInput as a EventTrackerEmailImportFailed
+func (t InboxEventInput) AsEventTrackerEmailImportFailed() (EventTrackerEmailImportFailed, error) {
+	var body EventTrackerEmailImportFailed
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailImportFailed overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailImportFailed
+func (t *InboxEventInput) FromEventTrackerEmailImportFailed(v EventTrackerEmailImportFailed) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailImportFailed performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailImportFailed
+func (t *InboxEventInput) MergeEventTrackerEmailImportFailed(v EventTrackerEmailImportFailed) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailInterview returns the union data inside the InboxEventInput as a EventTrackerEmailInterview
+func (t InboxEventInput) AsEventTrackerEmailInterview() (EventTrackerEmailInterview, error) {
+	var body EventTrackerEmailInterview
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailInterview overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailInterview
+func (t *InboxEventInput) FromEventTrackerEmailInterview(v EventTrackerEmailInterview) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailInterview performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailInterview
+func (t *InboxEventInput) MergeEventTrackerEmailInterview(v EventTrackerEmailInterview) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailOffer returns the union data inside the InboxEventInput as a EventTrackerEmailOffer
+func (t InboxEventInput) AsEventTrackerEmailOffer() (EventTrackerEmailOffer, error) {
+	var body EventTrackerEmailOffer
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailOffer overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailOffer
+func (t *InboxEventInput) FromEventTrackerEmailOffer(v EventTrackerEmailOffer) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailOffer performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailOffer
+func (t *InboxEventInput) MergeEventTrackerEmailOffer(v EventTrackerEmailOffer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEventTrackerEmailDailySummary returns the union data inside the InboxEventInput as a EventTrackerEmailDailySummary
+func (t InboxEventInput) AsEventTrackerEmailDailySummary() (EventTrackerEmailDailySummary, error) {
+	var body EventTrackerEmailDailySummary
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEventTrackerEmailDailySummary overwrites any union data inside the InboxEventInput as the provided EventTrackerEmailDailySummary
+func (t *InboxEventInput) FromEventTrackerEmailDailySummary(v EventTrackerEmailDailySummary) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEventTrackerEmailDailySummary performs a merge with any union data inside the InboxEventInput, using the provided EventTrackerEmailDailySummary
+func (t *InboxEventInput) MergeEventTrackerEmailDailySummary(v EventTrackerEmailDailySummary) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
