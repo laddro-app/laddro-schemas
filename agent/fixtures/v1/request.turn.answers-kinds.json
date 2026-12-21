@@ -1,0 +1,68 @@
+{
+  "document": "resume",
+  "resumeId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+  "onCopy": false,
+  "accepted": [],
+  "history": [],
+  "cardKinds": [
+    "sectionRewrite"
+  ],
+  "message": "Frontend Engineer · Acme · Mar 2021 – now · Berlin",
+  "locale": "en",
+  "review": true,
+  "replyId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
+  "platform": "ios",
+  "answers": {
+    "setId": "qs-00000004",
+    "items": [
+      {
+        "questionId": "q1",
+        "text": "Frontend Engineer"
+      },
+      {
+        "questionId": "q2",
+        "text": "Acme"
+      },
+      {
+        "questionId": "q3",
+        "range": {
+          "start": "2021-03",
+          "end": null,
+          "current": true
+        }
+      },
+      {
+        "questionId": "q4",
+        "text": "Berlin"
+      }
+    ],
+    "set": {
+      "id": "qs-00000004",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "What was your job title at your first job? I will add it to your resume.",
+          "kind": "text"
+        },
+        {
+          "id": "q2",
+          "prompt": "Which company was your first job at? I will add it to your resume.",
+          "kind": "text"
+        },
+        {
+          "id": "q3",
+          "prompt": "When did you start and end your first job (month and year)? I will add the dates.",
+          "kind": "dateRange",
+          "currentLabel": "I still work here"
+        },
+        {
+          "id": "q4",
+          "prompt": "In which city was your first job? I will add it to your resume.",
+          "kind": "text",
+          "placeholder": "Berlin, Germany"
+        }
+      ],
+      "submitLabel": "Add this job"
+    }
+  }
+}

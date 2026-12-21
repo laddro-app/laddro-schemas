@@ -1,0 +1,88 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "applied",
+    "applied": {
+      "id": "7c3e9a14-2b5d-4f80-a6c1-9e8d7f6a5b42",
+      "documentId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+      "revision": "b7f0c2…",
+      "lines": [
+        {
+          "section": "employment",
+          "kind": "added",
+          "title": "Frontend Engineer",
+          "subtitle": "Acme",
+          "start": "2021-03",
+          "end": null,
+          "current": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text.delta",
+    "text": "Added your job at Acme."
+  },
+  {
+    "type": "suggestions",
+    "suggestions": [
+      {
+        "actionId": "skip_question",
+        "label": "Skip this question",
+        "message": "Skip this question for now.",
+        "requires": [
+          "resume"
+        ]
+      },
+      {
+        "actionId": "use_what_i_have",
+        "label": "Use what I have",
+        "message": "Draft my resume with what I have told you so far.",
+        "requires": [
+          "resume"
+        ]
+      },
+      {
+        "actionId": "upload_resume",
+        "label": "Upload my resume",
+        "message": "Import my resume from a file."
+      }
+    ]
+  },
+  {
+    "type": "questions",
+    "id": "qs-00000005",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What did you build at Acme, with which stack, and what came of it? I will turn it into bullets.",
+        "kind": "text",
+        "multiline": true,
+        "placeholder": "Rebuilt the checkout in React for 40,000 users"
+      },
+      {
+        "id": "q2",
+        "prompt": "How many people were on your team at Acme? I will mention it.",
+        "kind": "number",
+        "min": 1,
+        "max": 500,
+        "unit": "people"
+      },
+      {
+        "id": "q3",
+        "prompt": "When did you become the team lead at Acme? I will add it.",
+        "kind": "monthYear"
+      }
+    ],
+    "submitLabel": "Add to my resume"
+  },
+  {
+    "type": "message.end",
+    "summary": "",
+    "summaryKeys": [],
+    "durationMs": 1200
+  }
+]

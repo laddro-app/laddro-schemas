@@ -71,10 +71,19 @@
   "answerItem": [
     "date",
     "documentId",
+    "month",
+    "number",
     "other",
     "questionId",
+    "range",
+    "text",
     "value",
     "values"
+  ],
+  "dateRange": [
+    "current",
+    "end",
+    "start"
   ],
   "questionSet": [
     "id",
@@ -83,12 +92,18 @@
   ],
   "question": [
     "allowOther",
+    "currentLabel",
     "defaultId",
     "documentKind",
     "id",
     "kind",
+    "max",
+    "min",
+    "multiline",
     "options",
-    "prompt"
+    "placeholder",
+    "prompt",
+    "unit"
   ],
   "questionOption": [
     "id",
