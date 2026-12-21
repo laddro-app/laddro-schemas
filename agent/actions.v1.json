@@ -951,7 +951,7 @@
     {
       "id": "start_from_template",
       "kind": "quick",
-      "icon": "grid",
+      "icon": "palette",
       "label": {
         "en": "Start from a template",
         "cs": "Začít ze šablony",

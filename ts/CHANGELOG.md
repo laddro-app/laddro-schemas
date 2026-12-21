@@ -15,7 +15,9 @@ This package follows [Semantic Versioning](https://semver.org/).
   `ready`: the page's own chips and title.
 - Actions `upload_resume` (destination `resumeFile`: the file picker or
   drop area, then the import), `start_from_template` (`templatePicker`),
-  both run by the app (`engine.endpoint` `app`, never a turn);
+  both run by the app (`engine.endpoint` `app`, never a turn;
+  `start_from_template` makes a new resume and opens its builder's
+  Customize on Templates, icon `palette` like the builder's Customize);
   `build_first_resume` (create-resume in the new resume's builder);
   `organize_resume` (skill `organize-resume`: one card that puts sections,
   entries, skills and dates in order without changing a word).
