@@ -1,0 +1,149 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "step.start",
+    "id": "t0",
+    "kind": "tool",
+    "key": "readResume",
+    "icon": "read",
+    "title": "Reading your resume"
+  },
+  {
+    "type": "step.end",
+    "id": "t0",
+    "status": "done",
+    "title": "Read your resume"
+  },
+  {
+    "type": "step.start",
+    "id": "t1",
+    "kind": "tool",
+    "key": "proposeChanges",
+    "icon": "edit",
+    "title": "Writing the changes"
+  },
+  {
+    "type": "changes",
+    "changes": [
+      {
+        "id": "cmxvsnx97s5",
+        "kind": "edit",
+        "path": "rewrite:sections.0",
+        "previewPath": "sections.0",
+        "label": "Put your React and TypeScript work first",
+        "reason": "The Doodle job asks for React and TypeScript first.",
+        "oldText": null,
+        "newText": "Led the React and TypeScript rebuild of the checkout.",
+        "rewrite": {
+          "kind": "bullets",
+          "section": "sections.0",
+          "summary": "React and TypeScript work first in each job.",
+          "parts": [
+            {
+              "title": "Senior Frontend Engineer · Acme",
+              "before": [
+                "Maintained internal tools.",
+                "Led the React and TypeScript rebuild of the checkout."
+              ],
+              "after": [
+                "Led the React and TypeScript rebuild of the checkout.",
+                "Maintained internal tools."
+              ]
+            }
+          ],
+          "entries": [
+            {
+              "index": 0,
+              "bullets": [
+                "Led the React and TypeScript rebuild of the checkout.",
+                "Maintained internal tools."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "step.end",
+    "id": "t1",
+    "status": "done",
+    "title": "Wrote the changes"
+  },
+  {
+    "type": "text.delta",
+    "text": "I suggest putting your React and TypeScript work first."
+  },
+  {
+    "type": "proposal",
+    "proposal": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "messageId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
+      "documentKind": "resume",
+      "documentId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+      "sourceRevision": "42",
+      "saveMode": "copy",
+      "status": "open",
+      "job": {
+        "role": "Senior Software Engineer",
+        "company": "Doodle"
+      },
+      "changes": [
+        {
+          "id": "cmxvsnx97s5",
+          "kind": "edit",
+          "path": "rewrite:sections.0",
+          "previewPath": "sections.0",
+          "label": "Put your React and TypeScript work first",
+          "reason": "The Doodle job asks for React and TypeScript first.",
+          "oldText": null,
+          "newText": "Led the React and TypeScript rebuild of the checkout.",
+          "rewrite": {
+            "kind": "bullets",
+            "section": "sections.0",
+            "summary": "React and TypeScript work first in each job.",
+            "parts": [
+              {
+                "title": "Senior Frontend Engineer · Acme",
+                "before": [
+                  "Maintained internal tools.",
+                  "Led the React and TypeScript rebuild of the checkout."
+                ],
+                "after": [
+                  "Led the React and TypeScript rebuild of the checkout.",
+                  "Maintained internal tools."
+                ]
+              }
+            ],
+            "entries": [
+              {
+                "index": 0,
+                "bullets": [
+                  "Led the React and TypeScript rebuild of the checkout.",
+                  "Maintained internal tools."
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "decisions": {},
+      "evidence": null,
+      "result": null,
+      "createdAt": "2026-12-21T09:00:00.000Z"
+    }
+  },
+  {
+    "type": "message.end",
+    "summary": "Read your resume, wrote the changes",
+    "summaryKeys": [
+      "readResume",
+      "proposeChanges"
+    ],
+    "icon": "tools",
+    "durationMs": 1200
+  }
+]

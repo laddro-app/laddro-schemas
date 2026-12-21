@@ -1,0 +1,10 @@
+{
+  "conversationId": "00000000-0000-4000-8000-000000000015",
+  "message": "Cancelled",
+  "confirmed": {
+    "operationId": "7c3e9a14-2b5d-4f80-a6c1-9e8d7f6a5b42",
+    "outcome": "cancelled"
+  },
+  "locale": "en",
+  "platform": "ios"
+}

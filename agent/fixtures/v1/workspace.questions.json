@@ -1,0 +1,135 @@
+[
+  {
+    "type": "message.start",
+    "id": "00000000-0000-4000-8000-000000000007"
+  },
+  {
+    "type": "conversation",
+    "conversation": {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "title": "I applied to Zorblax Labs",
+      "applicationId": null,
+      "resumeId": null,
+      "coverLetterId": null,
+      "updatedAt": "2026-12-21T09:00:00.000Z",
+      "jobContext": null,
+      "messages": [
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "role": "user",
+          "text": "I applied to Zorblax Labs"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "role": "assistant",
+          "text": "Which role did you apply for at Zorblax Labs? I will add it to your applications.\n\nDid Wise invite you to an interview? If yes, I will move the application to Interview.",
+          "resources": [],
+          "evidence": {
+            "sources": [],
+            "steps": [
+              {
+                "id": "context",
+                "label": "readContext",
+                "status": "done"
+              },
+              {
+                "id": "think",
+                "label": "thinking",
+                "status": "done"
+              }
+            ]
+          },
+          "reply": {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "status": "done",
+            "steps": [],
+            "parts": [],
+            "sources": [],
+            "questions": {
+              "id": "qs-00000003",
+              "questions": [
+                {
+                  "id": "q1",
+                  "prompt": "Which role did you apply for at Zorblax Labs? I will add it to your applications.",
+                  "kind": "singleSelect",
+                  "options": [
+                    {
+                      "id": "o1",
+                      "label": "Senior Product Designer"
+                    },
+                    {
+                      "id": "o2",
+                      "label": "Product Designer"
+                    }
+                  ],
+                  "allowOther": true
+                },
+                {
+                  "id": "q2",
+                  "prompt": "Did Wise invite you to an interview? If yes, I will move the application to Interview.",
+                  "kind": "yesNo",
+                  "options": [
+                    {
+                      "id": "yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "id": "no",
+                      "label": "No"
+                    }
+                  ]
+                }
+              ]
+            },
+            "summary": "",
+            "summaryKeys": [],
+            "durationMs": 1200
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "questions",
+    "id": "qs-00000003",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which role did you apply for at Zorblax Labs? I will add it to your applications.",
+        "kind": "singleSelect",
+        "options": [
+          {
+            "id": "o1",
+            "label": "Senior Product Designer"
+          },
+          {
+            "id": "o2",
+            "label": "Product Designer"
+          }
+        ],
+        "allowOther": true
+      },
+      {
+        "id": "q2",
+        "prompt": "Did Wise invite you to an interview? If yes, I will move the application to Interview.",
+        "kind": "yesNo",
+        "options": [
+          {
+            "id": "yes",
+            "label": "Yes"
+          },
+          {
+            "id": "no",
+            "label": "No"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "message.end",
+    "summary": "",
+    "summaryKeys": [],
+    "durationMs": 1200
+  }
+]

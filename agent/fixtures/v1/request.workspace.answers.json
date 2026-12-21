@@ -1,0 +1,19 @@
+{
+  "conversationId": "00000000-0000-4000-8000-000000000008",
+  "message": "Staff Designer · Yes",
+  "locale": "en",
+  "platform": "ios",
+  "answers": {
+    "setId": "qs-00000003",
+    "items": [
+      {
+        "questionId": "q1",
+        "other": "Staff Designer"
+      },
+      {
+        "questionId": "q2",
+        "value": "yes"
+      }
+    ]
+  }
+}

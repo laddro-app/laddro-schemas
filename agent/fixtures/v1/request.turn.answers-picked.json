@@ -1,0 +1,102 @@
+{
+  "document": "resume",
+  "resumeId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+  "onCopy": false,
+  "accepted": [],
+  "history": [],
+  "cardKinds": [
+    "sectionRewrite"
+  ],
+  "message": "No · Senior Product Designer · None of these · 28 Feb 2026",
+  "locale": "en",
+  "review": true,
+  "replyId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
+  "platform": "ios",
+  "answers": {
+    "setId": "qs-00000001",
+    "items": [
+      {
+        "questionId": "q1",
+        "value": "no"
+      },
+      {
+        "questionId": "q2",
+        "value": "o1"
+      },
+      {
+        "questionId": "q3",
+        "values": []
+      },
+      {
+        "questionId": "q4",
+        "date": "2026-02-28"
+      }
+    ],
+    "set": {
+      "id": "qs-00000001",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Should your resume say you want to work remotely, as Doodle offers remote work?",
+          "kind": "yesNo",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "prompt": "Which role did you apply for at Zorblax Labs? I will add it to your applications.",
+          "kind": "singleSelect",
+          "options": [
+            {
+              "id": "o1",
+              "label": "Senior Product Designer"
+            },
+            {
+              "id": "o2",
+              "label": "Product Designer"
+            }
+          ],
+          "allowOther": true
+        },
+        {
+          "id": "q3",
+          "prompt": "Which of these skills from the Doodle job have you used? I will add them to your resume.",
+          "kind": "multiSelect",
+          "options": [
+            {
+              "id": "o1",
+              "label": "Next.js"
+            },
+            {
+              "id": "o2",
+              "label": "Node.js"
+            },
+            {
+              "id": "o3",
+              "label": "GraphQL"
+            },
+            {
+              "id": "o4",
+              "label": "AWS"
+            }
+          ],
+          "allowOther": true
+        },
+        {
+          "id": "q4",
+          "prompt": "When did you apply to Monzo? I will save the date with the application.",
+          "kind": "date"
+        }
+      ],
+      "submitLabel": "Update my resume"
+    }
+  }
+}

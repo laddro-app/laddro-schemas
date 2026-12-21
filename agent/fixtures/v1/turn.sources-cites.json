@@ -1,0 +1,66 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "step.start",
+    "id": "context",
+    "kind": "tool",
+    "key": "readContext",
+    "icon": "read",
+    "title": "Reading the context",
+    "subtitle": "About Acme"
+  },
+  {
+    "type": "source.add",
+    "source": {
+      "id": "page:https://acme.example/about",
+      "kind": "page",
+      "title": "About Acme",
+      "domain": "acme.example",
+      "url": "https://acme.example/about",
+      "snippet": "Acme values ownership and shipping small changes every day."
+    }
+  },
+  {
+    "type": "step.end",
+    "id": "context",
+    "status": "done",
+    "title": "Read the context",
+    "detail": {
+      "type": "sources",
+      "ids": [
+        "page:https://acme.example/about"
+      ]
+    }
+  },
+  {
+    "type": "text.delta",
+    "text": "Let me look."
+  },
+  {
+    "type": "text.reset"
+  },
+  {
+    "type": "text.delta",
+    "text": "Acme values ownership"
+  },
+  {
+    "type": "cite",
+    "source": "page:https://acme.example/about"
+  },
+  {
+    "type": "text.delta",
+    "text": "."
+  },
+  {
+    "type": "message.end",
+    "summary": "Read the context",
+    "summaryKeys": [
+      "readContext"
+    ],
+    "icon": "read",
+    "durationMs": 1200
+  }
+]

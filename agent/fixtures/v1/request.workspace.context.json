@@ -1,0 +1,11 @@
+{
+  "conversationId": "c72b7cc8-5c43-4128-941b-f6ca56a54f6c",
+  "message": "Write a follow-up to Monzo",
+  "applicationId": "5f2b8e61-0c4d-4a7e-9b13-2d6f8a0e4c90",
+  "actionId": "write_follow_up",
+  "page": "applicationDetail",
+  "noteId": "00000000-0000-4000-8000-000000000002",
+  "locale": "en",
+  "requestId": "00000000-0000-4000-8000-000000000003",
+  "platform": "ios"
+}

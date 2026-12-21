@@ -1,0 +1,46 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "text.delta",
+    "text": "Your skills are on the Skills page."
+  },
+  {
+    "type": "suggestions",
+    "suggestions": [
+      {
+        "actionId": "tailor_resume",
+        "label": "Tailor my resume",
+        "message": "Tailor my resume for Senior Software Engineer at Doodle.",
+        "requires": [
+          "resume",
+          "job"
+        ]
+      },
+      {
+        "actionId": "improve_bullets",
+        "label": "Improve experience bullets",
+        "message": "Improve my experience bullets while keeping facts accurate.",
+        "requires": [
+          "resume"
+        ]
+      },
+      {
+        "open": "builder.section.skills",
+        "label": "Skills",
+        "params": {
+          "documentId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035"
+        },
+        "control": "builder.customize"
+      }
+    ]
+  },
+  {
+    "type": "message.end",
+    "summary": "",
+    "summaryKeys": [],
+    "durationMs": 1200
+  }
+]

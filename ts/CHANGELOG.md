@@ -3,6 +3,22 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.2 — 2026-12-21
+
+### Added (agent)
+- `agent/fixtures/v1/*.json`: the Agent stream contract as fixtures, made
+  by the backend's real emitters with the model mocked
+  (laddro-backend `agents/__tests__/agent-contract.spec.ts`, rewritten
+  with `AGENT_FIXTURES=write`). `turn.*` are `/agent/turn?stream=2`
+  streams, `workspace.*` `/agent/workspace/turn?stream=2` streams (one
+  event per array item, as one `data:` line carries it); `request.*` are
+  bodies the backend accepts (answers of every question kind, the
+  `confirmed` decision turn, a `job` sent back, a chip's `actionId`,
+  `page`, `noteId`, `platform`); `request.fields.json` lists the fields
+  each validator takes (any other is a 400). iOS decodes and encodes them
+  with its own models (`LaddroTests/Agent/AgentContractFixtureTests`).
+  Ids, timestamps and durations are normalized.
+
 ## 0.22.1 — 2026-12-21
 
 ### Changed (agent)

@@ -1,0 +1,62 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "step.start",
+    "id": "t0",
+    "kind": "tool",
+    "key": "readResume",
+    "icon": "read",
+    "title": "Reading your resume"
+  },
+  {
+    "type": "step.end",
+    "id": "t0",
+    "status": "done",
+    "title": "Read your resume"
+  },
+  {
+    "type": "text.delta",
+    "text": "Start with your earliest role: "
+  },
+  {
+    "type": "text.delta",
+    "text": "add what you achieved there."
+  },
+  {
+    "type": "source.add",
+    "source": {
+      "id": "resume:d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+      "kind": "resume",
+      "title": "Technically good",
+      "domain": "",
+      "route": {
+        "type": "resume",
+        "id": "d29994e7-4d7b-4c0e-bb83-b3a748c18035"
+      },
+      "snippet": "Digital Marketing Manager with experience"
+    }
+  },
+  {
+    "type": "step.end",
+    "id": "t0",
+    "status": "done",
+    "detail": {
+      "type": "sources",
+      "ids": [
+        "resume:d29994e7-4d7b-4c0e-bb83-b3a748c18035"
+      ]
+    }
+  },
+  {
+    "type": "message.end",
+    "summary": "Read your resume",
+    "summaryKeys": [
+      "readResume"
+    ],
+    "icon": "read",
+    "durationMs": 1200
+  }
+]

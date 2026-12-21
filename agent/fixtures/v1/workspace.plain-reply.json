@@ -1,0 +1,172 @@
+[
+  {
+    "type": "message.start",
+    "id": "00000000-0000-4000-8000-000000000004"
+  },
+  {
+    "type": "step.start",
+    "id": "context",
+    "kind": "tool",
+    "key": "readContext",
+    "icon": "read",
+    "title": "Reading the context",
+    "subtitle": "Engineer · Scalable Capital"
+  },
+  {
+    "type": "source.add",
+    "source": {
+      "id": "application:Engineer · Scalable Capital",
+      "kind": "application",
+      "title": "Engineer · Scalable Capital",
+      "domain": ""
+    }
+  },
+  {
+    "type": "step.end",
+    "id": "context",
+    "status": "done",
+    "title": "Read the context",
+    "detail": {
+      "type": "sources",
+      "ids": [
+        "application:Engineer · Scalable Capital"
+      ]
+    }
+  },
+  {
+    "type": "text.delta",
+    "text": "I can draft a follow-up for this application."
+  },
+  {
+    "type": "conversation",
+    "conversation": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "title": "what can you do",
+      "applicationId": "application-a",
+      "resumeId": null,
+      "coverLetterId": null,
+      "updatedAt": "2026-12-21T09:00:00.000Z",
+      "jobContext": null,
+      "messages": [
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "role": "user",
+          "text": "what can you do"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "role": "assistant",
+          "text": "I can draft a follow-up for this application.",
+          "resources": [],
+          "evidence": {
+            "sources": [
+              {
+                "kind": "application",
+                "title": "Engineer · Scalable Capital",
+                "excerpt": null
+              }
+            ],
+            "steps": [
+              {
+                "id": "context",
+                "label": "readContext",
+                "status": "done"
+              },
+              {
+                "id": "think",
+                "label": "thinking",
+                "status": "done"
+              }
+            ]
+          },
+          "reply": {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "status": "done",
+            "steps": [
+              {
+                "id": "context",
+                "kind": "tool",
+                "key": "readContext",
+                "icon": "read",
+                "title": "Read the context",
+                "subtitle": "Engineer · Scalable Capital",
+                "status": "done",
+                "detail": {
+                  "type": "sources",
+                  "ids": [
+                    "application:Engineer · Scalable Capital"
+                  ]
+                }
+              }
+            ],
+            "parts": [
+              {
+                "text": "I can draft a follow-up for this application."
+              }
+            ],
+            "sources": [
+              {
+                "id": "application:Engineer · Scalable Capital",
+                "kind": "application",
+                "title": "Engineer · Scalable Capital",
+                "domain": ""
+              }
+            ],
+            "suggestions": [
+              {
+                "actionId": "write_follow_up",
+                "label": "Draft a follow-up",
+                "message": "Draft a follow-up message for this application.",
+                "requires": [
+                  "application"
+                ]
+              },
+              {
+                "open": "application.detail",
+                "label": "Application",
+                "params": {
+                  "applicationId": "application-a"
+                }
+              }
+            ],
+            "summary": "Read the context",
+            "summaryKeys": [
+              "readContext"
+            ],
+            "icon": "read",
+            "durationMs": 1200
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "suggestions",
+    "suggestions": [
+      {
+        "actionId": "write_follow_up",
+        "label": "Draft a follow-up",
+        "message": "Draft a follow-up message for this application.",
+        "requires": [
+          "application"
+        ]
+      },
+      {
+        "open": "application.detail",
+        "label": "Application",
+        "params": {
+          "applicationId": "application-a"
+        }
+      }
+    ]
+  },
+  {
+    "type": "message.end",
+    "summary": "Read the context",
+    "summaryKeys": [
+      "readContext"
+    ],
+    "icon": "read",
+    "durationMs": 1200
+  }
+]

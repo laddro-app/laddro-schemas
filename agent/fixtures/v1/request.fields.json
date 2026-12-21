@@ -1,0 +1,102 @@
+{
+  "turn": [
+    "accepted",
+    "actionId",
+    "answers",
+    "cardKinds",
+    "coverLetterId",
+    "coverLetterPlan",
+    "document",
+    "earlierCards",
+    "earlierChoices",
+    "file",
+    "history",
+    "interview",
+    "job",
+    "locale",
+    "message",
+    "onCopy",
+    "page",
+    "pages",
+    "platform",
+    "replyId",
+    "replyIntent",
+    "resumeId",
+    "review",
+    "skill"
+  ],
+  "workspace": [
+    "action",
+    "actionId",
+    "answers",
+    "applicationId",
+    "confirmed",
+    "conversationId",
+    "coverLetterId",
+    "jobContext",
+    "locale",
+    "message",
+    "noteId",
+    "page",
+    "paged",
+    "pages",
+    "platform",
+    "regenerate",
+    "requestId",
+    "resumeId"
+  ],
+  "job": [
+    "applicationId",
+    "company",
+    "description",
+    "location",
+    "role",
+    "url"
+  ],
+  "workspaceJob": [
+    "company",
+    "description",
+    "location",
+    "role",
+    "url"
+  ],
+  "regenerate": [
+    "messageId"
+  ],
+  "answers": [
+    "items",
+    "set",
+    "setId"
+  ],
+  "answerItem": [
+    "date",
+    "documentId",
+    "other",
+    "questionId",
+    "value",
+    "values"
+  ],
+  "questionSet": [
+    "id",
+    "questions",
+    "submitLabel"
+  ],
+  "question": [
+    "allowOther",
+    "defaultId",
+    "documentKind",
+    "id",
+    "kind",
+    "options",
+    "prompt"
+  ],
+  "questionOption": [
+    "id",
+    "label",
+    "value"
+  ],
+  "confirmed": [
+    "operationId",
+    "outcome"
+  ]
+}

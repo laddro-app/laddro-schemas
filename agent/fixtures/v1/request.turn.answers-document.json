@@ -1,0 +1,63 @@
+{
+  "document": "coverLetter",
+  "resumeId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+  "onCopy": false,
+  "accepted": [],
+  "history": [],
+  "cardKinds": [
+    "sectionRewrite"
+  ],
+  "message": "Product Designer 2024 · Product Designer · Revolut",
+  "locale": "en",
+  "review": true,
+  "replyId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
+  "platform": "ios",
+  "coverLetterId": "9a1c2f40-7b3e-4c55-8d21-6e0f3a9b7c11",
+  "answers": {
+    "setId": "qs-00000002",
+    "items": [
+      {
+        "questionId": "q1",
+        "documentId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035"
+      },
+      {
+        "questionId": "q2",
+        "documentId": "5f2b8e61-0c4d-4a7e-9b13-2d6f8a0e4c90"
+      }
+    ],
+    "set": {
+      "id": "qs-00000002",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Which resume should I link to your Revolut application?",
+          "kind": "document",
+          "documentKind": "resume",
+          "options": [
+            {
+              "id": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+              "label": "Product Designer 2024"
+            },
+            {
+              "id": "9a1c2f40-7b3e-4c55-8d21-6e0f3a9b7c11",
+              "label": "Emma Clarke - Product Designer"
+            }
+          ],
+          "defaultId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035"
+        },
+        {
+          "id": "q2",
+          "prompt": "Which application is this cover letter for?",
+          "kind": "document",
+          "documentKind": "application",
+          "options": [
+            {
+              "id": "5f2b8e61-0c4d-4a7e-9b13-2d6f8a0e4c90",
+              "label": "Product Designer · Revolut"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

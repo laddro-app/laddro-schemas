@@ -1,0 +1,58 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "step.start",
+    "id": "context",
+    "kind": "tool",
+    "key": "readContext",
+    "icon": "read",
+    "title": "Reading the context",
+    "subtitle": "careers.doodle.com"
+  },
+  {
+    "type": "source.add",
+    "source": {
+      "id": "job:https://careers.doodle.com/jobs/8556332",
+      "kind": "job",
+      "title": "careers.doodle.com",
+      "domain": "careers.doodle.com",
+      "url": "https://careers.doodle.com/jobs/8556332",
+      "snippet": "Senior Software Engineer Fullstack at Doodle. Your role: build the scheduling product. Requirements: React, TypeScript, Node.js. Nice to have: GraphQL. How to apply: send your application through our careers page. Senior Software Engineer Fullstack at Doodle. Your role: build th…"
+    }
+  },
+  {
+    "type": "step.end",
+    "id": "context",
+    "status": "done",
+    "title": "Read the context",
+    "detail": {
+      "type": "sources",
+      "ids": [
+        "job:https://careers.doodle.com/jobs/8556332"
+      ]
+    }
+  },
+  {
+    "type": "job",
+    "job": {
+      "description": "Senior Software Engineer Fullstack at Doodle. Your role: build the scheduling product. Requirements: React, TypeScript, Node.js. Nice to have: GraphQL. How to apply: send your application through our careers page. Senior Software Engineer Fullstack at Doodle. Your role: build the scheduling product. Requirements: React, TypeScript, Node.js. Nice to have: GraphQL. How to apply: send your application through our careers page. Senior Software Engineer Fullstack at Doodle. Your role: build the scheduling product. Requirements: React, TypeScript, Node.js. Nice to have: GraphQL. How to apply: send your application through our careers page. Senior Software Engineer Fullstack at Doodle. Your role: build the scheduling product. Requirements: React, TypeScript, Node.js. Nice to have: GraphQL. How to apply: send your application through our careers page.",
+      "url": "https://careers.doodle.com/jobs/8556332"
+    }
+  },
+  {
+    "type": "text.delta",
+    "text": "I read the Doodle post."
+  },
+  {
+    "type": "message.end",
+    "summary": "Read the context",
+    "summaryKeys": [
+      "readContext"
+    ],
+    "icon": "read",
+    "durationMs": 1200
+  }
+]

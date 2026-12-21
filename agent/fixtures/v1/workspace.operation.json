@@ -1,0 +1,221 @@
+[
+  {
+    "type": "message.start",
+    "id": "00000000-0000-4000-8000-000000000010"
+  },
+  {
+    "type": "step.start",
+    "id": "context",
+    "kind": "tool",
+    "key": "readContext",
+    "icon": "read",
+    "title": "Reading the context",
+    "subtitle": "Engineer · Scalable Capital"
+  },
+  {
+    "type": "source.add",
+    "source": {
+      "id": "application:Engineer · Scalable Capital",
+      "kind": "application",
+      "title": "Engineer · Scalable Capital",
+      "domain": ""
+    }
+  },
+  {
+    "type": "step.end",
+    "id": "context",
+    "status": "done",
+    "title": "Read the context",
+    "detail": {
+      "type": "sources",
+      "ids": [
+        "application:Engineer · Scalable Capital"
+      ]
+    }
+  },
+  {
+    "type": "step.start",
+    "id": "propose",
+    "kind": "tool",
+    "key": "proposeAction",
+    "icon": "edit",
+    "title": "Preparing the change",
+    "subtitle": "Follow-up"
+  },
+  {
+    "type": "step.end",
+    "id": "propose",
+    "status": "done",
+    "title": "Prepared a change to confirm"
+  },
+  {
+    "type": "text.delta",
+    "text": "I drafted a follow-up for you to confirm."
+  },
+  {
+    "type": "conversation",
+    "conversation": {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "title": "Write a follow-up",
+      "applicationId": "application-a",
+      "resumeId": null,
+      "coverLetterId": null,
+      "updatedAt": "2026-12-21T09:00:00.000Z",
+      "jobContext": null,
+      "messages": [
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "role": "user",
+          "text": "Write a follow-up"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "role": "assistant",
+          "text": "I drafted a follow-up for you to confirm.",
+          "resources": [
+            {
+              "kind": "operation",
+              "id": "7c3e9a14-2b5d-4f80-a6c1-9e8d7f6a5b42",
+              "title": "Follow-up",
+              "operation": {
+                "id": "7c3e9a14-2b5d-4f80-a6c1-9e8d7f6a5b42",
+                "type": "createNote",
+                "status": "proposed",
+                "risk": "write",
+                "target": {
+                  "application": {
+                    "id": "application-a",
+                    "shortId": "appshort01",
+                    "company": "Scalable Capital",
+                    "role": "Engineer",
+                    "status": "applied",
+                    "logoUrl": "https://example.com/company.png",
+                    "version": "2026-12-21T09:00:00.000Z"
+                  }
+                },
+                "payload": {
+                  "title": "Follow-up",
+                  "body": "Hello, I am following up.",
+                  "folderTitle": null,
+                  "followUp": true
+                },
+                "consequence": {
+                  "code": "create",
+                  "recoverable": true,
+                  "count": 1
+                },
+                "receipt": null,
+                "error": null,
+                "canConfirm": true,
+                "expiresAt": "2026-12-21T09:00:00.000Z",
+                "createdAt": "2026-12-21T09:00:00.000Z",
+                "updatedAt": "2026-12-21T09:00:00.000Z"
+              }
+            }
+          ],
+          "evidence": {
+            "sources": [
+              {
+                "kind": "application",
+                "title": "Engineer · Scalable Capital",
+                "excerpt": null
+              }
+            ],
+            "steps": [
+              {
+                "id": "context",
+                "label": "readContext",
+                "status": "done"
+              },
+              {
+                "id": "think",
+                "label": "thinking",
+                "status": "done"
+              },
+              {
+                "id": "propose",
+                "label": "proposeAction",
+                "status": "done"
+              }
+            ]
+          },
+          "reply": {
+            "id": "00000000-0000-4000-8000-000000000010",
+            "status": "done",
+            "steps": [
+              {
+                "id": "context",
+                "kind": "tool",
+                "key": "readContext",
+                "icon": "read",
+                "title": "Read the context",
+                "subtitle": "Engineer · Scalable Capital",
+                "status": "done",
+                "detail": {
+                  "type": "sources",
+                  "ids": [
+                    "application:Engineer · Scalable Capital"
+                  ]
+                }
+              },
+              {
+                "id": "propose",
+                "kind": "tool",
+                "key": "proposeAction",
+                "icon": "edit",
+                "title": "Prepared a change to confirm",
+                "subtitle": "Follow-up",
+                "status": "done"
+              }
+            ],
+            "parts": [
+              {
+                "text": "I drafted a follow-up for you to confirm."
+              }
+            ],
+            "sources": [
+              {
+                "id": "application:Engineer · Scalable Capital",
+                "kind": "application",
+                "title": "Engineer · Scalable Capital",
+                "domain": ""
+              }
+            ],
+            "suggestions": [
+              {
+                "open": "notes",
+                "label": "Notes"
+              }
+            ],
+            "summary": "Read the context, prepared a change to confirm",
+            "summaryKeys": [
+              "readContext",
+              "proposeAction"
+            ],
+            "icon": "tools",
+            "durationMs": 1200
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "suggestions",
+    "suggestions": [
+      {
+        "open": "notes",
+        "label": "Notes"
+      }
+    ]
+  },
+  {
+    "type": "message.end",
+    "summary": "Read the context, prepared a change to confirm",
+    "summaryKeys": [
+      "readContext",
+      "proposeAction"
+    ],
+    "icon": "tools",
+    "durationMs": 1200
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "type": "message.start",
+    "id": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01"
+  },
+  {
+    "type": "step.start",
+    "id": "t0",
+    "kind": "tool",
+    "key": "readResume",
+    "icon": "read",
+    "title": "Reading your resume"
+  },
+  {
+    "type": "error",
+    "message": "The agent failed."
+  }
+]
