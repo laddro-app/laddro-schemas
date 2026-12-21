@@ -1,0 +1,4257 @@
+{
+  "$comment": "Laddro navigation map: every place of the app the Agent can take the person to, the ONE list for iOS, web and the backend (obsidian CONTRACT-Laddro-Agent-Stream.md section 10, screen pills). `id` is what a screen pill's `open` names; `params` fill it (a missing required param opens `parent` instead, up the chain); `title` is the pill's words per locale; `keywords` are what people say for it (matching only, never shown); `web` is the web app's path ({param} filled in), present only when the web has that page; `controls` are things on the page the app can spotlight (a pill's `control`), `focus` the one spotlit on arrival; `openOnly` = the Agent never acts there itself (plan, sign-in, deleting the account), it only opens it. `aliases` are the first screen pill ids. iOS generates Laddro/App/Routing/AppDestinations.generated.swift from this file (scripts/generate-app-destinations.py).",
+  "version": 1,
+  "locales": [
+    "en",
+    "cs",
+    "da",
+    "de",
+    "es",
+    "et",
+    "fi",
+    "fr",
+    "hu",
+    "is",
+    "it",
+    "lt",
+    "lv",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sv",
+    "uk"
+  ],
+  "params": {
+    "documentId": {
+      "description": "A resume's or cover letter's id: its uuid or its short id (the web's link id)."
+    },
+    "kind": {
+      "description": "Which builder opens: resume (default) or coverLetter.",
+      "values": [
+        "resume",
+        "coverLetter"
+      ]
+    },
+    "applicationId": {
+      "description": "An application's uuid or short id."
+    },
+    "jobId": {
+      "description": "A job's id in the jobs engine."
+    },
+    "noteId": {
+      "description": "A notes folder's short id."
+    },
+    "notificationId": {
+      "description": "An inbox notification's short id or uuid."
+    },
+    "provider": {
+      "description": "A sign-in provider.",
+      "values": [
+        "google",
+        "apple",
+        "linkedin",
+        "microsoft"
+      ]
+    }
+  },
+  "controls": {
+    "document.download": "The Download button of a resume or cover letter.",
+    "builder.customize": "The builder header's Customize (palette) button.",
+    "builder.download": "The builder header's Download button.",
+    "settings.security.email": "The email the account signs in with.",
+    "settings.privacy.dataExport": "Download a copy of my data.",
+    "settings.privacy.deleteAccount": "Delete account."
+  },
+  "aliases": {
+    "myPlan": "settings.subscription",
+    "security": "settings.security",
+    "deleteAccount": "settings.deleteAccount"
+  },
+  "destinations": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "Overview",
+        "cs": "Přehled",
+        "da": "Oversigt",
+        "de": "Übersicht",
+        "es": "Resumen",
+        "et": "Ülevaade",
+        "fi": "Yleiskuva",
+        "fr": "Aperçu",
+        "hu": "Áttekintés",
+        "is": "Yfirlit",
+        "it": "Panoramica",
+        "lt": "Apžvalga",
+        "lv": "Pārskats",
+        "nl": "Overzicht",
+        "no": "Oversikt",
+        "pl": "Przegląd",
+        "pt": "Resumo",
+        "ro": "Prezentare",
+        "sk": "Prehľad",
+        "sv": "Översikt",
+        "uk": "Огляд"
+      },
+      "keywords": {
+        "en": [
+          "home",
+          "overview",
+          "dashboard",
+          "start"
+        ],
+        "de": [
+          "Übersicht",
+          "Start",
+          "Startseite",
+          "Dashboard"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/overview"
+    },
+    {
+      "id": "documents.resumes",
+      "title": {
+        "en": "Resumes",
+        "cs": "CV",
+        "da": "CV'er",
+        "de": "Lebensläufe",
+        "es": "Currículos",
+        "et": "CV-d",
+        "fi": "Ansioluettelot",
+        "fr": "CV",
+        "hu": "Önéletrajzok",
+        "is": "Ferilskrár",
+        "it": "CV",
+        "lt": "CV",
+        "lv": "CV",
+        "nl": "CV's",
+        "no": "CV-er",
+        "pl": "CV",
+        "pt": "Currículos",
+        "ro": "CV-uri",
+        "sk": "Životopisy",
+        "sv": "CV:n",
+        "uk": "Резюме"
+      },
+      "keywords": {
+        "en": [
+          "resumes",
+          "my resumes",
+          "cv",
+          "documents"
+        ],
+        "de": [
+          "Lebensläufe",
+          "meine Lebensläufe",
+          "CV",
+          "Dokumente"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/documents/resumes"
+    },
+    {
+      "id": "documents.coverLetters",
+      "title": {
+        "en": "Cover letters",
+        "cs": "Motivační dopisy",
+        "da": "Ansøgningsbreve",
+        "de": "Anschreiben",
+        "es": "Cartas de presentación",
+        "et": "Kaaskirjad",
+        "fi": "Saatekirjeet",
+        "fr": "Lettres de motivation",
+        "hu": "Kísérőlevelek",
+        "is": "Kynningarbréf",
+        "it": "Lettere di presentazione",
+        "lt": "Motyvaciniai laiškai",
+        "lv": "Pavadvēstules",
+        "nl": "Motivatiebrieven",
+        "no": "Søknadsbrev",
+        "pl": "Listy motywacyjne",
+        "pt": "Cartas de apresentação",
+        "ro": "Scrisori de intenție",
+        "sk": "Motivačné listy",
+        "sv": "Personliga brev",
+        "uk": "Супровідні листи"
+      },
+      "keywords": {
+        "en": [
+          "cover letters",
+          "letters",
+          "my letters"
+        ],
+        "de": [
+          "Anschreiben",
+          "meine Anschreiben",
+          "Bewerbungsschreiben"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/documents/cover-letters"
+    },
+    {
+      "id": "document.resume",
+      "title": {
+        "en": "Resume",
+        "cs": "Životopis",
+        "da": "CV",
+        "de": "Lebenslauf",
+        "es": "Currículum",
+        "et": "CV",
+        "fi": "Ansioluettelo",
+        "fr": "CV",
+        "hu": "Önéletrajz",
+        "is": "Ferilskrá",
+        "it": "Curriculum",
+        "lt": "CV",
+        "lv": "CV",
+        "nl": "Cv",
+        "no": "CV",
+        "pl": "CV",
+        "pt": "Currículo",
+        "ro": "CV",
+        "sk": "Životopis",
+        "sv": "CV",
+        "uk": "Резюме"
+      },
+      "keywords": {
+        "en": [
+          "resume details",
+          "this resume",
+          "share resume",
+          "download resume"
+        ],
+        "de": [
+          "Lebenslauf Details",
+          "diesen Lebenslauf",
+          "Lebenslauf teilen",
+          "Lebenslauf herunterladen"
+        ]
+      },
+      "parent": "documents.resumes",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/documents/resumes/{documentId}",
+      "controls": [
+        "document.download"
+      ]
+    },
+    {
+      "id": "document.coverLetter",
+      "title": {
+        "en": "Cover letter",
+        "cs": "Motivační dopis",
+        "da": "Ansøgningsbrev",
+        "de": "Anschreiben",
+        "es": "Carta de presentación",
+        "et": "Kaaskiri",
+        "fi": "Saatekirje",
+        "fr": "Lettre de motivation",
+        "hu": "Kísérőlevél",
+        "is": "Kynningarbréf",
+        "it": "Lettera di presentazione",
+        "lt": "Motyvacinis laiškas",
+        "lv": "Pavadvēstule",
+        "nl": "Motivatiebrief",
+        "no": "Søknadsbrev",
+        "pl": "List motywacyjny",
+        "pt": "Carta de apresentação",
+        "ro": "Scrisoare de intenție",
+        "sk": "Motivačný list",
+        "sv": "Personligt brev",
+        "uk": "Супровідний лист"
+      },
+      "keywords": {
+        "en": [
+          "cover letter details",
+          "this letter",
+          "download letter"
+        ],
+        "de": [
+          "Anschreiben Details",
+          "dieses Anschreiben",
+          "Anschreiben herunterladen"
+        ]
+      },
+      "parent": "documents.coverLetters",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/documents/cover-letters/{documentId}",
+      "controls": [
+        "document.download"
+      ]
+    },
+    {
+      "id": "resume.new",
+      "title": {
+        "en": "New resume",
+        "cs": "Nové CV",
+        "da": "Nyt CV",
+        "de": "Neuer Lebenslauf",
+        "es": "Nuevo currículum",
+        "et": "Uus CV",
+        "fi": "Uusi ansioluettelo",
+        "fr": "Nouveau CV",
+        "hu": "Új önéletrajz",
+        "is": "Ný ferilskrá",
+        "it": "Nuovo CV",
+        "lt": "Naujas CV",
+        "lv": "Jauns CV",
+        "nl": "Nieuw cv",
+        "no": "Ny CV",
+        "pl": "Nowe CV",
+        "pt": "Novo currículo",
+        "ro": "CV nou",
+        "sk": "Nový životopis",
+        "sv": "Nytt CV",
+        "uk": "Нове резюме"
+      },
+      "keywords": {
+        "en": [
+          "new resume",
+          "create resume",
+          "upload resume",
+          "import my cv"
+        ],
+        "de": [
+          "neuer Lebenslauf",
+          "Lebenslauf erstellen",
+          "Lebenslauf hochladen",
+          "CV importieren"
+        ]
+      },
+      "parent": "documents.resumes",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/build-resume"
+    },
+    {
+      "id": "builder.resume",
+      "title": {
+        "en": "Edit resume",
+        "cs": "Upravit CV",
+        "da": "Redigér CV",
+        "de": "Lebenslauf bearbeiten",
+        "es": "Editar currículum",
+        "et": "Muuda CV-d",
+        "fi": "Muokkaa ansioluetteloa",
+        "fr": "Modifier le CV",
+        "hu": "Önéletrajz szerkesztése",
+        "is": "Breyta ferilskrá",
+        "it": "Modifica CV",
+        "lt": "Redaguoti CV",
+        "lv": "Rediģēt CV",
+        "nl": "Cv bewerken",
+        "no": "Rediger CV",
+        "pl": "Edytuj CV",
+        "pt": "Editar currículo",
+        "ro": "Editează CV-ul",
+        "sk": "Upraviť životopis",
+        "sv": "Redigera CV",
+        "uk": "Редагувати резюме"
+      },
+      "keywords": {
+        "en": [
+          "edit resume",
+          "resume builder",
+          "change my resume",
+          "editor"
+        ],
+        "de": [
+          "Lebenslauf bearbeiten",
+          "Lebenslauf-Editor",
+          "Lebenslauf ändern"
+        ]
+      },
+      "parent": "documents.resumes",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/build-resume/{documentId}",
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.coverLetter",
+      "title": {
+        "en": "Edit cover letter",
+        "cs": "Upravit motivační dopis",
+        "da": "Redigér ansøgning",
+        "de": "Anschreiben bearbeiten",
+        "es": "Editar carta de presentación",
+        "et": "Muuda motivatsioonikirja",
+        "fi": "Muokkaa työhakemusta",
+        "fr": "Modifier la lettre de motivation",
+        "hu": "Kísérőlevél szerkesztése",
+        "is": "Breyta kynningarbréfi",
+        "it": "Modifica lettera di presentazione",
+        "lt": "Redaguoti motyvacinį laišką",
+        "lv": "Rediģēt pavadvēstuli",
+        "nl": "Motivatiebrief bewerken",
+        "no": "Rediger søknad",
+        "pl": "Edytuj list motywacyjny",
+        "pt": "Editar carta de apresentação",
+        "ro": "Editează scrisoarea de intenție",
+        "sk": "Upraviť motivačný list",
+        "sv": "Redigera personligt brev",
+        "uk": "Редагувати супровідний лист"
+      },
+      "keywords": {
+        "en": [
+          "edit cover letter",
+          "letter builder",
+          "change my letter"
+        ],
+        "de": [
+          "Anschreiben bearbeiten",
+          "Anschreiben-Editor",
+          "Anschreiben ändern"
+        ]
+      },
+      "parent": "documents.coverLetters",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/build-cover-letter/{documentId}",
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.contact",
+      "title": {
+        "en": "Personal Information",
+        "cs": "Osobní údaje",
+        "da": "Personlige oplysninger",
+        "de": "Persönliche Informationen",
+        "es": "Información personal",
+        "et": "Isikuandmed",
+        "fi": "Henkilötiedot",
+        "fr": "Informations personnelles",
+        "hu": "Személyes adatok",
+        "is": "Persónulegar upplýsingar",
+        "it": "Informazioni personali",
+        "lt": "Asmeninė informacija",
+        "lv": "Personas informācija",
+        "nl": "Persoonlijke informatie",
+        "no": "Personopplysninger",
+        "pl": "Dane osobowe",
+        "pt": "Informações pessoais",
+        "ro": "Informații personale",
+        "sk": "Osobné údaje",
+        "sv": "Personuppgifter",
+        "uk": "Особиста інформація"
+      },
+      "keywords": {
+        "en": [
+          "personal details",
+          "contact details",
+          "name",
+          "phone",
+          "address on resume",
+          "email on resume"
+        ],
+        "de": [
+          "persönliche Daten",
+          "Kontaktdaten",
+          "Name",
+          "Telefon",
+          "Adresse im Lebenslauf"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.summary",
+      "title": {
+        "en": "Professional Summary",
+        "cs": "Profesní shrnutí",
+        "da": "Professionelt resumé",
+        "de": "Berufliche Zusammenfassung",
+        "es": "Resumen profesional",
+        "et": "Professionaalne kokkuvõte",
+        "fi": "Ammatillinen tiivistelmä",
+        "fr": "Résumé professionnel",
+        "hu": "Szakmai összefoglaló",
+        "is": "Starfsferilssamantekt",
+        "it": "Riepilogo professionale",
+        "lt": "Profesinė santrauka",
+        "lv": "Profesionālais kopsavilkums",
+        "nl": "Professionele samenvatting",
+        "no": "Profesjonelt sammendrag",
+        "pl": "Podsumowanie zawodowe",
+        "pt": "Resumo profissional",
+        "ro": "Rezumat profesional",
+        "sk": "Profesijné zhrnutie",
+        "sv": "Professionell sammanfattning",
+        "uk": "Професійний опис"
+      },
+      "keywords": {
+        "en": [
+          "summary",
+          "profile",
+          "about me",
+          "professional summary"
+        ],
+        "de": [
+          "Zusammenfassung",
+          "Profil",
+          "Über mich",
+          "Kurzprofil"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.employment",
+      "title": {
+        "en": "Employment History",
+        "cs": "Historie zaměstnání",
+        "da": "Arbejdserfaring",
+        "de": "Berufserfahrung",
+        "es": "Historial laboral",
+        "et": "Töökogemus",
+        "fi": "Työhistoria",
+        "fr": "Expérience professionnelle",
+        "hu": "Munkatapasztalat",
+        "is": "Starfsferill",
+        "it": "Esperienza lavorativa",
+        "lt": "Darbo patirtis",
+        "lv": "Darba pieredze",
+        "nl": "Werkervaring",
+        "no": "Arbeidserfaring",
+        "pl": "Historia zatrudnienia",
+        "pt": "Experiência profissional",
+        "ro": "Istoricul angajării",
+        "sk": "Pracovná história",
+        "sv": "Arbetslivserfarenhet",
+        "uk": "Досвід роботи"
+      },
+      "keywords": {
+        "en": [
+          "experience",
+          "work history",
+          "jobs",
+          "employment"
+        ],
+        "de": [
+          "Berufserfahrung",
+          "Werdegang",
+          "Arbeitserfahrung"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.education",
+      "title": {
+        "en": "Education",
+        "cs": "Vzdělávání",
+        "da": "Uddannelse",
+        "de": "Ausbildung",
+        "es": "Educación",
+        "et": "Haridus",
+        "fi": "Koulutus",
+        "fr": "Formation",
+        "hu": "Tanulmányok",
+        "is": "Menntun",
+        "it": "Istruzione",
+        "lt": "Išsilavinimas",
+        "lv": "Izglītība",
+        "nl": "Opleiding",
+        "no": "Utdanning",
+        "pl": "Wykształcenie",
+        "pt": "Formação",
+        "ro": "Educație",
+        "sk": "Vzdelanie",
+        "sv": "Utbildning",
+        "uk": "Освіта"
+      },
+      "keywords": {
+        "en": [
+          "education",
+          "school",
+          "university",
+          "degree"
+        ],
+        "de": [
+          "Ausbildung",
+          "Studium",
+          "Schule",
+          "Abschluss"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.skills",
+      "title": {
+        "en": "Skills",
+        "cs": "Dovednosti",
+        "da": "Færdigheder",
+        "de": "Kenntnisse",
+        "es": "Habilidades",
+        "et": "Oskused",
+        "fi": "Taidot",
+        "fr": "Compétences",
+        "hu": "Készségek",
+        "is": "Færni",
+        "it": "Competenze",
+        "lt": "Įgūdžiai",
+        "lv": "Prasmes",
+        "nl": "Vaardigheden",
+        "no": "Ferdigheter",
+        "pl": "Umiejętności",
+        "pt": "Competências",
+        "ro": "Abilități",
+        "sk": "Zručnosti",
+        "sv": "Kompetenser",
+        "uk": "Навички"
+      },
+      "keywords": {
+        "en": [
+          "skills",
+          "abilities",
+          "tools"
+        ],
+        "de": [
+          "Fähigkeiten",
+          "Kenntnisse",
+          "Skills"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.languages",
+      "title": {
+        "en": "Languages",
+        "cs": "Jazyky",
+        "da": "Sprog",
+        "de": "Sprachen",
+        "es": "Idiomas",
+        "et": "Keeled",
+        "fi": "Kielet",
+        "fr": "Langues",
+        "hu": "Nyelvek",
+        "is": "Tungumál",
+        "it": "Lingue",
+        "lt": "Kalbos",
+        "lv": "Valodas",
+        "nl": "Talen",
+        "no": "Språk",
+        "pl": "Języki",
+        "pt": "Idiomas",
+        "ro": "Limbi",
+        "sk": "Jazyky",
+        "sv": "Språk",
+        "uk": "Мови"
+      },
+      "keywords": {
+        "en": [
+          "languages I speak",
+          "language skills"
+        ],
+        "de": [
+          "Sprachkenntnisse",
+          "Sprachen"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.certifications",
+      "title": {
+        "en": "Certifications",
+        "cs": "Certifikace",
+        "da": "Certificeringer",
+        "de": "Zertifizierungen",
+        "es": "Certificaciones",
+        "et": "Sertifikaadid",
+        "fi": "Sertifikaatit",
+        "fr": "Certifications",
+        "hu": "Tanúsítványok",
+        "is": "Vottanir",
+        "it": "Certificazioni",
+        "lt": "Sertifikatai",
+        "lv": "Sertifikāti",
+        "nl": "Certificaten",
+        "no": "Sertifiseringer",
+        "pl": "Certyfikaty",
+        "pt": "Certificações",
+        "ro": "Certificari",
+        "sk": "Certifikáty",
+        "sv": "Certifieringar",
+        "uk": "Сертифікати"
+      },
+      "keywords": {
+        "en": [
+          "certifications",
+          "certificates",
+          "courses"
+        ],
+        "de": [
+          "Zertifikate",
+          "Zertifizierungen",
+          "Kurse"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.projects",
+      "title": {
+        "en": "Projects",
+        "cs": "Projekty",
+        "da": "Projekter",
+        "de": "Projekte",
+        "es": "Proyectos",
+        "et": "Projektid",
+        "fi": "Projektit",
+        "fr": "Projets",
+        "hu": "Projektek",
+        "is": "Verkefni",
+        "it": "Progetti",
+        "lt": "Projektai",
+        "lv": "Projekti",
+        "nl": "Projecten",
+        "no": "Prosjekter",
+        "pl": "Projekty",
+        "pt": "Projetos",
+        "ro": "Proiecte",
+        "sk": "Projekty",
+        "sv": "Projekt",
+        "uk": "Проєкти"
+      },
+      "keywords": {
+        "en": [
+          "projects",
+          "portfolio"
+        ],
+        "de": [
+          "Projekte",
+          "Portfolio"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.references",
+      "title": {
+        "en": "References",
+        "cs": "Reference",
+        "da": "Referencer",
+        "de": "Referenzen",
+        "es": "Referencias",
+        "et": "Soovitajad",
+        "fi": "Suositukset",
+        "fr": "Références",
+        "hu": "Referenciák",
+        "is": "Meðmæli",
+        "it": "Referenze",
+        "lt": "Rekomendacijos",
+        "lv": "Atsauksmes",
+        "nl": "Referenties",
+        "no": "Referanser",
+        "pl": "Referencje",
+        "pt": "Referências",
+        "ro": "Referințe",
+        "sk": "Referencie",
+        "sv": "Referenser",
+        "uk": "Рекомендації"
+      },
+      "keywords": {
+        "en": [
+          "references",
+          "referees"
+        ],
+        "de": [
+          "Referenzen"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.section.extraCurricularActivities",
+      "title": {
+        "en": "Extra Curricular Activities",
+        "cs": "Mimoškolní aktivity",
+        "da": "Fritidsaktiviteter",
+        "de": "Außerschulische Aktivitäten",
+        "es": "Actividades extracurriculares",
+        "et": "Huvitegevus",
+        "fi": "Harrastukset ja vapaa-ajan toiminta",
+        "fr": "Activités extrascolaires",
+        "hu": "Tanórán kívüli tevékenységek",
+        "is": "Utan skóla athafnir",
+        "it": "Attività extrascolastiche",
+        "lt": "Papildomos veiklos",
+        "lv": "Papildu aktivitātes",
+        "nl": "Buitenschoolse activiteiten",
+        "no": "Fritidsaktiviteter",
+        "pl": "Działalność dodatkowa",
+        "pt": "Atividades extracurriculares",
+        "ro": "Activități extracurriculare",
+        "sk": "Mimoškolské aktivity",
+        "sv": "Fritidsaktiviteter",
+        "uk": "Позанавчальна діяльність"
+      },
+      "keywords": {
+        "en": [
+          "activities",
+          "volunteering",
+          "extracurricular"
+        ],
+        "de": [
+          "Aktivitäten",
+          "Ehrenamt",
+          "außerschulische Aktivitäten"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.reorderSections",
+      "title": {
+        "en": "Reorder sections",
+        "cs": "Změnit pořadí sekcí",
+        "da": "Omarranger sektioner",
+        "de": "Abschnitte neu anordnen",
+        "es": "Reordenar secciones",
+        "et": "Järjesta jaotised ümber",
+        "fi": "Järjestä osiot uudelleen",
+        "fr": "Réorganiser les sections",
+        "hu": "Szakaszok átrendezése",
+        "is": "Endurraða hlutum",
+        "it": "Riordina sezioni",
+        "lt": "Pertvarkyti skiltis",
+        "lv": "Mainīt sadaļu secību",
+        "nl": "Secties herschikken",
+        "no": "Endre rekkefølge på seksjoner",
+        "pl": "Zmień kolejność sekcji",
+        "pt": "Reordenar secções",
+        "ro": "Reordonează secțiunile",
+        "sk": "Zmeniť poradie sekcií",
+        "sv": "Ordna om sektioner",
+        "uk": "Змінити порядок розділів"
+      },
+      "keywords": {
+        "en": [
+          "reorder sections",
+          "section order",
+          "move a section"
+        ],
+        "de": [
+          "Abschnitte sortieren",
+          "Reihenfolge der Abschnitte",
+          "Abschnitt verschieben"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.letter.recipient",
+      "title": {
+        "en": "Employer details",
+        "cs": "Údaje o zaměstnavateli",
+        "da": "Oplysninger om arbejdsgiver",
+        "de": "Arbeitgeberdaten",
+        "es": "Datos del empleador",
+        "et": "Tööandja andmed",
+        "fi": "Työnantajan tiedot",
+        "fr": "Coordonnées de l'employeur",
+        "hu": "Munkáltatói adatok",
+        "is": "Upplýsingar um atvinnurekanda",
+        "it": "Dati del datore di lavoro",
+        "lt": "Darbdavio duomenys",
+        "lv": "Darba devēja dati",
+        "nl": "Gegevens werkgever",
+        "no": "Opplysninger om arbeidsgiver",
+        "pl": "Dane pracodawcy",
+        "pt": "Dados da entidade empregadora",
+        "ro": "Detalii despre angajator",
+        "sk": "Údaje zamestnávateľa",
+        "sv": "Uppgifter om arbetsgivaren",
+        "uk": "Дані роботодавця"
+      },
+      "keywords": {
+        "en": [
+          "recipient",
+          "hiring manager",
+          "company address",
+          "employer details"
+        ],
+        "de": [
+          "Empfänger",
+          "Ansprechpartner",
+          "Firmenadresse",
+          "Arbeitgeberdaten"
+        ]
+      },
+      "parent": "builder.coverLetter",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.letter.subject",
+      "title": {
+        "en": "Subject",
+        "cs": "Předmět",
+        "da": "Emne",
+        "de": "Betreff",
+        "es": "Asunto",
+        "et": "Teema",
+        "fi": "Aihe",
+        "fr": "Objet",
+        "hu": "Tárgy",
+        "is": "Efni",
+        "it": "Oggetto",
+        "lt": "Tema",
+        "lv": "Temats",
+        "nl": "Onderwerp",
+        "no": "Emne",
+        "pl": "Temat",
+        "pt": "Assunto",
+        "ro": "Subiect",
+        "sk": "Predmet",
+        "sv": "Ämne",
+        "uk": "Тема"
+      },
+      "keywords": {
+        "en": [
+          "subject line",
+          "letter subject"
+        ],
+        "de": [
+          "Betreff",
+          "Betreffzeile"
+        ]
+      },
+      "parent": "builder.coverLetter",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.letter.body",
+      "title": {
+        "en": "Letter content",
+        "cs": "Obsah dopisu",
+        "da": "Brevets indhold",
+        "de": "Inhalt des Anschreibens",
+        "es": "Contenido de la carta",
+        "et": "Kirja sisu",
+        "fi": "Kirjeen sisältö",
+        "fr": "Contenu de la lettre",
+        "hu": "A levél tartalma",
+        "is": "Efni bréfs",
+        "it": "Contenuto della lettera",
+        "lt": "Laiško turinys",
+        "lv": "Vēstules saturs",
+        "nl": "Inhoud van de brief",
+        "no": "Brevets innhold",
+        "pl": "Treść listu",
+        "pt": "Conteúdo da carta",
+        "ro": "Conținutul scrisorii",
+        "sk": "Obsah listu",
+        "sv": "Brevets innehåll",
+        "uk": "Вміст листа"
+      },
+      "keywords": {
+        "en": [
+          "letter text",
+          "letter content",
+          "write my letter"
+        ],
+        "de": [
+          "Anschreiben Text",
+          "Inhalt des Anschreibens",
+          "Brieftext"
+        ]
+      },
+      "parent": "builder.coverLetter",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize",
+      "title": {
+        "en": "Templates",
+        "cs": "Šablony",
+        "da": "Skabeloner",
+        "de": "Vorlagen",
+        "es": "Plantillas",
+        "et": "Mallid",
+        "fi": "Pohjat",
+        "fr": "Modèles",
+        "hu": "Sablonok",
+        "is": "Sniðmát",
+        "it": "Modelli",
+        "lt": "Šablonai",
+        "lv": "Veidnes",
+        "nl": "Sjablonen",
+        "no": "Maler",
+        "pl": "Szablony",
+        "pt": "Modelos",
+        "ro": "Șabloane",
+        "sk": "Šablóny",
+        "sv": "Mallar",
+        "uk": "Шаблони"
+      },
+      "keywords": {
+        "en": [
+          "template",
+          "design",
+          "customize",
+          "look",
+          "change template"
+        ],
+        "de": [
+          "Vorlage",
+          "Design",
+          "Anpassen",
+          "Aussehen",
+          "Vorlage wechseln"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.style",
+      "title": {
+        "en": "Style",
+        "cs": "Styl",
+        "da": "Stil",
+        "de": "Stil",
+        "es": "Estilo",
+        "et": "Stiil",
+        "fi": "Tyyli",
+        "fr": "Style",
+        "hu": "Stílus",
+        "is": "Stíll",
+        "it": "Stile",
+        "lt": "Stilius",
+        "lv": "Stils",
+        "nl": "Stijl",
+        "no": "Stil",
+        "pl": "Styl",
+        "pt": "Estilo",
+        "ro": "Stil",
+        "sk": "Štýl",
+        "sv": "Stil",
+        "uk": "Стиль"
+      },
+      "keywords": {
+        "en": [
+          "style",
+          "font size",
+          "line height"
+        ],
+        "de": [
+          "Stil",
+          "Schriftgröße",
+          "Zeilenabstand"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.layout",
+      "title": {
+        "en": "Layout",
+        "cs": "Rozvržení",
+        "da": "Layout",
+        "de": "Layout",
+        "es": "Diseño",
+        "et": "Paigutus",
+        "fi": "Asettelu",
+        "fr": "Mise en page",
+        "hu": "Elrendezés",
+        "is": "Uppsetning",
+        "it": "Layout",
+        "lt": "Išdėstymas",
+        "lv": "Izkārtojums",
+        "nl": "Opmaak",
+        "no": "Oppsett",
+        "pl": "Układ",
+        "pt": "Layout",
+        "ro": "Aspect",
+        "sk": "Rozloženie",
+        "sv": "Layout",
+        "uk": "Макет"
+      },
+      "keywords": {
+        "en": [
+          "layout",
+          "margins",
+          "page layout"
+        ],
+        "de": [
+          "Layout",
+          "Ränder",
+          "Seitenlayout"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.fonts",
+      "title": {
+        "en": "Fonts",
+        "cs": "Písma",
+        "da": "Skrifttyper",
+        "de": "Schriften",
+        "es": "Fuentes",
+        "et": "Šriftid",
+        "fi": "Fontit",
+        "fr": "Polices",
+        "hu": "Betűtípusok",
+        "is": "Letur",
+        "it": "Font",
+        "lt": "Šriftai",
+        "lv": "Fonti",
+        "nl": "Lettertypes",
+        "no": "Skrifttyper",
+        "pl": "Czcionki",
+        "pt": "Fontes",
+        "ro": "Fonturi",
+        "sk": "Písma",
+        "sv": "Typsnitt",
+        "uk": "Шрифти"
+      },
+      "keywords": {
+        "en": [
+          "document font",
+          "typeface"
+        ],
+        "de": [
+          "Schriftart",
+          "Schrift im Dokument"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.colors",
+      "title": {
+        "en": "Colors",
+        "cs": "Barvy",
+        "da": "Farver",
+        "de": "Farben",
+        "es": "Colores",
+        "et": "Värvid",
+        "fi": "Värit",
+        "fr": "Couleurs",
+        "hu": "Színek",
+        "is": "Litir",
+        "it": "Colori",
+        "lt": "Spalvos",
+        "lv": "Krāsas",
+        "nl": "Kleuren",
+        "no": "Farger",
+        "pl": "Kolory",
+        "pt": "Cores",
+        "ro": "Culori",
+        "sk": "Farby",
+        "sv": "Färger",
+        "uk": "Кольори"
+      },
+      "keywords": {
+        "en": [
+          "colors",
+          "colour",
+          "palette",
+          "accent on resume"
+        ],
+        "de": [
+          "Farben",
+          "Farbpalette",
+          "Farbe des Lebenslaufs"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.language",
+      "title": {
+        "en": "Language",
+        "cs": "Jazyk",
+        "da": "Sprog",
+        "de": "Sprache",
+        "es": "Idioma",
+        "et": "Keel",
+        "fi": "Kieli",
+        "fr": "Langue",
+        "hu": "Nyelv",
+        "is": "Tungumál",
+        "it": "Lingua",
+        "lt": "Kalba",
+        "lv": "Valoda",
+        "nl": "Taal",
+        "no": "Språk",
+        "pl": "Język",
+        "pt": "Idioma",
+        "ro": "Limba",
+        "sk": "Jazyk",
+        "sv": "Språk",
+        "uk": "Мова"
+      },
+      "keywords": {
+        "en": [
+          "document language",
+          "resume language",
+          "translate headings"
+        ],
+        "de": [
+          "Dokumentsprache",
+          "Sprache des Lebenslaufs",
+          "Überschriften übersetzen"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.photo",
+      "title": {
+        "en": "Photo",
+        "cs": "Fotografie",
+        "da": "Billede",
+        "de": "Foto",
+        "es": "Foto",
+        "et": "Foto",
+        "fi": "Kuva",
+        "fr": "Photo",
+        "hu": "Fénykép",
+        "is": "Mynd",
+        "it": "Foto",
+        "lt": "Nuotrauka",
+        "lv": "Fotoattēls",
+        "nl": "Foto",
+        "no": "Bilde",
+        "pl": "Zdjęcie",
+        "pt": "Foto",
+        "ro": "Fotografie",
+        "sk": "Fotka",
+        "sv": "Foto",
+        "uk": "Фото"
+      },
+      "keywords": {
+        "en": [
+          "photo",
+          "picture on resume",
+          "photo size"
+        ],
+        "de": [
+          "Foto",
+          "Bewerbungsfoto",
+          "Fotogröße"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.format",
+      "title": {
+        "en": "Letter structure",
+        "cs": "Struktura dopisu",
+        "da": "Brevets opbygning",
+        "de": "Briefaufbau",
+        "es": "Estructura de la carta",
+        "et": "Kirja ülesehitus",
+        "fi": "Kirjeen rakenne",
+        "fr": "Structure de la lettre",
+        "hu": "A levél felépítése",
+        "is": "Uppbygging bréfs",
+        "it": "Struttura della lettera",
+        "lt": "Laiško struktūra",
+        "lv": "Vēstules struktūra",
+        "nl": "Briefopbouw",
+        "no": "Brevoppsett",
+        "pl": "Układ listu",
+        "pt": "Estrutura da carta",
+        "ro": "Structura scrisorii",
+        "sk": "Štruktúra listu",
+        "sv": "Brevets upplägg",
+        "uk": "Структура листа"
+      },
+      "keywords": {
+        "en": [
+          "letter format",
+          "DIN 5008",
+          "letter structure"
+        ],
+        "de": [
+          "Briefformat",
+          "DIN 5008",
+          "Briefaufbau"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.customize.paperSize",
+      "title": {
+        "en": "Paper size",
+        "cs": "Velikost papíru",
+        "da": "Papirstørrelse",
+        "de": "Papierformat",
+        "es": "Tamaño del papel",
+        "et": "Paberi suurus",
+        "fi": "Paperikoko",
+        "fr": "Format du papier",
+        "hu": "Papírméret",
+        "is": "Pappírsstærð",
+        "it": "Formato carta",
+        "lt": "Popieriaus dydis",
+        "lv": "Papīra izmērs",
+        "nl": "Papierformaat",
+        "no": "Papirstørrelse",
+        "pl": "Rozmiar papieru",
+        "pt": "Tamanho do papel",
+        "ro": "Dimensiunea hârtiei",
+        "sk": "Veľkosť papiera",
+        "sv": "Pappersstorlek",
+        "uk": "Розмір паперу"
+      },
+      "keywords": {
+        "en": [
+          "paper size",
+          "A4",
+          "US Letter"
+        ],
+        "de": [
+          "Papierformat",
+          "A4",
+          "US Letter"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "builder.agent",
+      "title": {
+        "en": "Agent",
+        "cs": "Agent",
+        "da": "Agent",
+        "de": "Agent",
+        "es": "Agente",
+        "et": "Agent",
+        "fi": "Agentti",
+        "fr": "Agent",
+        "hu": "Ügynök",
+        "is": "Aðstoð",
+        "it": "Agente",
+        "lt": "Agentas",
+        "lv": "Aģents",
+        "nl": "Agent",
+        "no": "Agent",
+        "pl": "Agent",
+        "pt": "Agente",
+        "ro": "Agent",
+        "sk": "Agent",
+        "sv": "Agent",
+        "uk": "Агент"
+      },
+      "keywords": {
+        "en": [
+          "agent on this resume",
+          "improve with AI",
+          "tailor in the editor"
+        ],
+        "de": [
+          "Agent im Lebenslauf",
+          "mit KI verbessern",
+          "im Editor anpassen"
+        ]
+      },
+      "parent": "builder.resume",
+      "params": [
+        {
+          "name": "documentId",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "builder.customize",
+        "builder.download"
+      ]
+    },
+    {
+      "id": "applications",
+      "title": {
+        "en": "Applications",
+        "cs": "Přihlášky",
+        "da": "Ansøgninger",
+        "de": "Bewerbungen",
+        "es": "Solicitudes",
+        "et": "Taotlused",
+        "fi": "Hakemukset",
+        "fr": "Candidatures",
+        "hu": "Pályázatok",
+        "is": "Umsóknir",
+        "it": "Candidature",
+        "lt": "Paraiškos",
+        "lv": "Pieteikumi",
+        "nl": "Aanvragen",
+        "no": "Søknader",
+        "pl": "Aplikacje",
+        "pt": "Pedidos",
+        "ro": "Candidaturi",
+        "sk": "Prihlášky",
+        "sv": "Ansökningar",
+        "uk": "Відгуки"
+      },
+      "keywords": {
+        "en": [
+          "applications",
+          "job tracker",
+          "tracker",
+          "my applications"
+        ],
+        "de": [
+          "Bewerbungen",
+          "Bewerbungstracker",
+          "meine Bewerbungen"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker"
+    },
+    {
+      "id": "applications.board",
+      "title": {
+        "en": "Board",
+        "cs": "Nástěnka",
+        "da": "Tavle",
+        "de": "Board",
+        "es": "Tablero",
+        "et": "Tahvel",
+        "fi": "Taulu",
+        "fr": "Tableau",
+        "hu": "Tábla",
+        "is": "Tafla",
+        "it": "Bacheca",
+        "lt": "Lenta",
+        "lv": "Dēlis",
+        "nl": "Bord",
+        "no": "Tavle",
+        "pl": "Tablica",
+        "pt": "Quadro",
+        "ro": "Panou",
+        "sk": "Nástenka",
+        "sv": "Tavla",
+        "uk": "Дошка"
+      },
+      "keywords": {
+        "en": [
+          "board",
+          "kanban",
+          "pipeline"
+        ],
+        "de": [
+          "Board",
+          "Kanban",
+          "Pipeline"
+        ]
+      },
+      "parent": "applications",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker?view=board"
+    },
+    {
+      "id": "applications.calendar",
+      "title": {
+        "en": "Calendar",
+        "cs": "Kalendář",
+        "da": "Kalender",
+        "de": "Kalender",
+        "es": "Calendario",
+        "et": "Kalender",
+        "fi": "Kalenteri",
+        "fr": "Calendrier",
+        "hu": "Naptár",
+        "is": "Dagatal",
+        "it": "Calendario",
+        "lt": "Kalendorius",
+        "lv": "Kalendārs",
+        "nl": "Kalender",
+        "no": "Kalender",
+        "pl": "Kalendarz",
+        "pt": "Calendário",
+        "ro": "Calendar",
+        "sk": "Kalendár",
+        "sv": "Kalender",
+        "uk": "Календар"
+      },
+      "keywords": {
+        "en": [
+          "calendar",
+          "interviews calendar",
+          "schedule"
+        ],
+        "de": [
+          "Kalender",
+          "Termine",
+          "Interviewkalender"
+        ]
+      },
+      "parent": "applications",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker?view=calendar"
+    },
+    {
+      "id": "application.new",
+      "title": {
+        "en": "New application",
+        "cs": "Nová žádost",
+        "da": "Ny ansøgning",
+        "de": "Neue Bewerbung",
+        "es": "Nueva candidatura",
+        "et": "Uus kandideerimine",
+        "fi": "Uusi hakemus",
+        "fr": "Nouvelle candidature",
+        "hu": "Új jelentkezés",
+        "is": "Ný umsókn",
+        "it": "Nuova candidatura",
+        "lt": "Nauja paraiška",
+        "lv": "Jauns pieteikums",
+        "nl": "Nieuwe sollicitatie",
+        "no": "Ny søknad",
+        "pl": "Nowa aplikacja",
+        "pt": "Nova candidatura",
+        "ro": "Aplicare nouă",
+        "sk": "Nová žiadosť",
+        "sv": "Ny ansökan",
+        "uk": "Нова заявка"
+      },
+      "keywords": {
+        "en": [
+          "new application",
+          "add application",
+          "track a job"
+        ],
+        "de": [
+          "neue Bewerbung",
+          "Bewerbung hinzufügen",
+          "Stelle verfolgen"
+        ]
+      },
+      "parent": "applications",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker/create"
+    },
+    {
+      "id": "application.detail",
+      "title": {
+        "en": "Application",
+        "cs": "Žádost",
+        "da": "Ansøgning",
+        "de": "Bewerbung",
+        "es": "Solicitud",
+        "et": "Avaldus",
+        "fi": "Hakemus",
+        "fr": "Candidature",
+        "hu": "Jelentkezés",
+        "is": "Umsókn",
+        "it": "Candidatura",
+        "lt": "Kandidatūra",
+        "lv": "Pieteikums",
+        "nl": "Sollicitatie",
+        "no": "Søknad",
+        "pl": "Aplikacja",
+        "pt": "Candidatura",
+        "ro": "Aplicație",
+        "sk": "Žiadosť",
+        "sv": "Ansökan",
+        "uk": "Заявка"
+      },
+      "keywords": {
+        "en": [
+          "this application",
+          "application details",
+          "status",
+          "interviews"
+        ],
+        "de": [
+          "diese Bewerbung",
+          "Bewerbungsdetails",
+          "Status",
+          "Interviews"
+        ]
+      },
+      "parent": "applications",
+      "params": [
+        {
+          "name": "applicationId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker/{applicationId}"
+    },
+    {
+      "id": "application.prepare",
+      "title": {
+        "en": "Prepare",
+        "cs": "Připravit se",
+        "da": "Forbered dig",
+        "de": "Vorbereiten",
+        "es": "Preparar",
+        "et": "Valmistu",
+        "fi": "Valmistaudu",
+        "fr": "Préparer",
+        "hu": "Felkészülés",
+        "is": "Undirbúa",
+        "it": "Preparati",
+        "lt": "Pasiruošti",
+        "lv": "Sagatavoties",
+        "nl": "Voorbereiden",
+        "no": "Forbered deg",
+        "pl": "Przygotuj się",
+        "pt": "Preparar",
+        "ro": "Pregătire",
+        "sk": "Pripraviť sa",
+        "sv": "Förbered dig",
+        "uk": "Підготуватися"
+      },
+      "keywords": {
+        "en": [
+          "prepare",
+          "interview prep",
+          "practice questions"
+        ],
+        "de": [
+          "vorbereiten",
+          "Interviewvorbereitung",
+          "Fragen üben"
+        ]
+      },
+      "parent": "application.detail",
+      "params": [
+        {
+          "name": "applicationId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/job-tracker/{applicationId}/prepare"
+    },
+    {
+      "id": "interview.new",
+      "title": {
+        "en": "Schedule interview",
+        "cs": "Naplánovat pohovor",
+        "da": "Planlæg samtale",
+        "de": "Vorstellungsgespräch planen",
+        "es": "Programar entrevista",
+        "et": "Planeeri intervjuu",
+        "fi": "Ajoita haastattelu",
+        "fr": "Planifier un entretien",
+        "hu": "Interjú ütemezése",
+        "is": "Skipuleggja viðtal",
+        "it": "Pianifica colloquio",
+        "lt": "Suplanuoti pokalbį",
+        "lv": "Ieplānot interviju",
+        "nl": "Gesprek plannen",
+        "no": "Planlegg intervju",
+        "pl": "Zaplanuj rozmowę",
+        "pt": "Agendar entrevista",
+        "ro": "Programează un interviu",
+        "sk": "Naplánovať pohovor",
+        "sv": "Planera intervju",
+        "uk": "Запланувати співбесіду"
+      },
+      "keywords": {
+        "en": [
+          "schedule interview",
+          "add interview",
+          "new event"
+        ],
+        "de": [
+          "Interview planen",
+          "Interview hinzufügen",
+          "neuer Termin"
+        ]
+      },
+      "parent": "applications",
+      "params": [
+        {
+          "name": "applicationId",
+          "required": false
+        }
+      ],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "followUp.new",
+      "title": {
+        "en": "Add follow-up",
+        "cs": "Přidat připomínku",
+        "da": "Tilføj opfølgning",
+        "de": "Nachfassen hinzufügen",
+        "es": "Añadir seguimiento",
+        "et": "Lisa järelkontakt",
+        "fi": "Lisää seuranta",
+        "fr": "Ajouter une relance",
+        "hu": "Utánkövetés hozzáadása",
+        "is": "Bæta við eftirfylgni",
+        "it": "Aggiungi follow-up",
+        "lt": "Pridėti priminimą",
+        "lv": "Pievienot atgādinājumu",
+        "nl": "Follow-up toevoegen",
+        "no": "Legg til oppfølging",
+        "pl": "Dodaj przypomnienie",
+        "pt": "Adicionar acompanhamento",
+        "ro": "Adaugă o revenire",
+        "sk": "Pridať pripomienku",
+        "sv": "Lägg till uppföljning",
+        "uk": "Додати нагадування"
+      },
+      "keywords": {
+        "en": [
+          "follow-up",
+          "follow up email",
+          "remind me to follow up"
+        ],
+        "de": [
+          "Nachfassen",
+          "Follow-up",
+          "Nachfass-E-Mail"
+        ]
+      },
+      "parent": "applications",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": {
+        "en": "Job search",
+        "cs": "Hledání práce",
+        "da": "Jobsøgning",
+        "de": "Jobsuche",
+        "es": "Búsqueda de empleo",
+        "et": "Tööotsing",
+        "fi": "Työnhaku",
+        "fr": "Recherche d’emploi",
+        "hu": "Álláskeresés",
+        "is": "Atvinnuleit",
+        "it": "Ricerca lavoro",
+        "lt": "Darbo paieška",
+        "lv": "Darba meklēšana",
+        "nl": "Vacatures zoeken",
+        "no": "Jobbsøk",
+        "pl": "Szukanie pracy",
+        "pt": "Procura de emprego",
+        "ro": "Căutare de locuri de muncă",
+        "sk": "Hľadanie práce",
+        "sv": "Jobbsök",
+        "uk": "Пошук роботи"
+      },
+      "keywords": {
+        "en": [
+          "job search",
+          "find jobs",
+          "jobs for me",
+          "explore"
+        ],
+        "de": [
+          "Jobsuche",
+          "Jobs finden",
+          "Stellen suchen",
+          "Stellenangebote"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/jobs"
+    },
+    {
+      "id": "jobs.saved",
+      "title": {
+        "en": "Saved jobs",
+        "cs": "Uložené nabídky",
+        "da": "Gemte job",
+        "de": "Gespeicherte Stellen",
+        "es": "Empleos guardados",
+        "et": "Salvestatud töökohad",
+        "fi": "Tallennetut työpaikat",
+        "fr": "Offres enregistrées",
+        "hu": "Mentett állások",
+        "is": "Vistuð störf",
+        "it": "Offerte salvate",
+        "lt": "Išsaugoti darbo skelbimai",
+        "lv": "Saglabātās vakances",
+        "nl": "Bewaarde vacatures",
+        "no": "Lagrede jobber",
+        "pl": "Zapisane oferty",
+        "pt": "Vagas guardadas",
+        "ro": "Joburi salvate",
+        "sk": "Uložené ponuky",
+        "sv": "Sparade jobb",
+        "uk": "Збережені вакансії"
+      },
+      "keywords": {
+        "en": [
+          "saved jobs",
+          "bookmarks",
+          "starred jobs"
+        ],
+        "de": [
+          "gespeicherte Jobs",
+          "Merkliste",
+          "gemerkte Stellen"
+        ]
+      },
+      "parent": "jobs",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/jobs?tab=saved"
+    },
+    {
+      "id": "job.detail",
+      "title": {
+        "en": "Job details",
+        "cs": "Detail pozice",
+        "da": "Jobdetaljer",
+        "de": "Stellendetails",
+        "es": "Detalles del empleo",
+        "et": "Töö üksikasjad",
+        "fi": "Työpaikan tiedot",
+        "fr": "Détails de l’offre",
+        "hu": "Állás részletei",
+        "is": "Upplýsingar um starf",
+        "it": "Dettagli del lavoro",
+        "lt": "Darbo informacija",
+        "lv": "Darba informācija",
+        "nl": "Vacaturedetails",
+        "no": "Stillingsdetaljer",
+        "pl": "Szczegóły oferty",
+        "pt": "Detalhes da vaga",
+        "ro": "Detaliile postului",
+        "sk": "Detail pozície",
+        "sv": "Jobbdetaljer",
+        "uk": "Деталі вакансії"
+      },
+      "keywords": {
+        "en": [
+          "this job",
+          "job ad",
+          "job details"
+        ],
+        "de": [
+          "diese Stelle",
+          "Stellenanzeige",
+          "Jobdetails"
+        ]
+      },
+      "parent": "jobs",
+      "params": [
+        {
+          "name": "jobId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/jobs/{jobId}"
+    },
+    {
+      "id": "notes",
+      "title": {
+        "en": "Notes",
+        "cs": "Poznámky",
+        "da": "Noter",
+        "de": "Notizen",
+        "es": "Notas",
+        "et": "Märkmed",
+        "fi": "Muistiot",
+        "fr": "Notes",
+        "hu": "Jegyzetek",
+        "is": "Glósur",
+        "it": "Note",
+        "lt": "Užrašai",
+        "lv": "Piezīmes",
+        "nl": "Notities",
+        "no": "Notater",
+        "pl": "Notatki",
+        "pt": "Notas",
+        "ro": "Notițe",
+        "sk": "Poznámky",
+        "sv": "Noter",
+        "uk": "Нотатки"
+      },
+      "keywords": {
+        "en": [
+          "notes",
+          "my notes"
+        ],
+        "de": [
+          "Notizen",
+          "meine Notizen"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/notes"
+    },
+    {
+      "id": "note",
+      "title": {
+        "en": "Note",
+        "cs": "Poznámka",
+        "da": "Note",
+        "de": "Notiz",
+        "es": "Nota",
+        "et": "Märge",
+        "fi": "Muistiinpano",
+        "fr": "Note",
+        "hu": "Jegyzet",
+        "is": "Minnismiði",
+        "it": "Nota",
+        "lt": "Užrašas",
+        "lv": "Piezīme",
+        "nl": "Notitie",
+        "no": "Notat",
+        "pl": "Notatka",
+        "pt": "Nota",
+        "ro": "Notiță",
+        "sk": "Poznámka",
+        "sv": "Anteckning",
+        "uk": "Нотатка"
+      },
+      "keywords": {
+        "en": [
+          "this note",
+          "open note"
+        ],
+        "de": [
+          "diese Notiz",
+          "Notiz öffnen"
+        ]
+      },
+      "parent": "notes",
+      "params": [
+        {
+          "name": "noteId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/notes/{noteId}"
+    },
+    {
+      "id": "insights.applications",
+      "title": {
+        "en": "Insights",
+        "cs": "Přehledy",
+        "da": "Indsigt",
+        "de": "Statistiken",
+        "es": "Estadísticas",
+        "et": "Ülevaade",
+        "fi": "Tilastot",
+        "fr": "Statistiques",
+        "hu": "Statisztika",
+        "is": "Innsýn",
+        "it": "Statistiche",
+        "lt": "Įžvalgos",
+        "lv": "Ieskati",
+        "nl": "Inzichten",
+        "no": "Innsikt",
+        "pl": "Statystyki",
+        "pt": "Estatísticas",
+        "ro": "Statistici",
+        "sk": "Prehľady",
+        "sv": "Insikter",
+        "uk": "Аналітика"
+      },
+      "keywords": {
+        "en": [
+          "insights",
+          "statistics",
+          "response rate",
+          "how am I doing"
+        ],
+        "de": [
+          "Insights",
+          "Statistiken",
+          "Antwortquote",
+          "Auswertung"
+        ]
+      },
+      "parent": "applications",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/insights"
+    },
+    {
+      "id": "insights.onlineResume",
+      "title": {
+        "en": "Online resume stats",
+        "cs": "Statistiky online životopisu",
+        "da": "Statistik for online CV",
+        "de": "Statistiken zum Online-Lebenslauf",
+        "es": "Estadísticas del CV en línea",
+        "et": "Veebi-CV statistika",
+        "fi": "Verkkoansioluettelon tilastot",
+        "fr": "Statistiques du CV en ligne",
+        "hu": "Online önéletrajz statisztikái",
+        "is": "Tölfræði ferilskrár á netinu",
+        "it": "Statistiche del CV online",
+        "lt": "Internetinio CV statistika",
+        "lv": "Tiešsaistes CV statistika",
+        "nl": "Statistieken online cv",
+        "no": "Statistikk for CV på nett",
+        "pl": "Statystyki CV online",
+        "pt": "Estatísticas do currículo online",
+        "ro": "Statistici CV online",
+        "sk": "Štatistiky online životopisu",
+        "sv": "Statistik för online-CV",
+        "uk": "Статистика онлайн-резюме"
+      },
+      "keywords": {
+        "en": [
+          "online resume views",
+          "who viewed my resume",
+          "visits"
+        ],
+        "de": [
+          "Aufrufe Online-Lebenslauf",
+          "wer hat meinen Lebenslauf gesehen",
+          "Besuche"
+        ]
+      },
+      "parent": "insights.applications",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/insights?view=resume-site"
+    },
+    {
+      "id": "inbox",
+      "title": {
+        "en": "Inbox",
+        "cs": "Doručené",
+        "da": "Indbakke",
+        "de": "Postfach",
+        "es": "Bandeja de entrada",
+        "et": "Postkast",
+        "fi": "Postilaatikko",
+        "fr": "Boîte de réception",
+        "hu": "Bejövő üzenetek",
+        "is": "Pósthólf",
+        "it": "Posta in arrivo",
+        "lt": "Gautieji",
+        "lv": "Iesūtne",
+        "nl": "Postvak",
+        "no": "Innboks",
+        "pl": "Skrzynka odbiorcza",
+        "pt": "Caixa de entrada",
+        "ro": "Mesaje",
+        "sk": "Doručené",
+        "sv": "Inkorg",
+        "uk": "Вхідні"
+      },
+      "keywords": {
+        "en": [
+          "inbox",
+          "notifications list",
+          "messages",
+          "reminders"
+        ],
+        "de": [
+          "Posteingang",
+          "Benachrichtigungen",
+          "Nachrichten",
+          "Erinnerungen"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/inbox"
+    },
+    {
+      "id": "inbox.notification",
+      "title": {
+        "en": "Inbox",
+        "cs": "Doručené",
+        "da": "Indbakke",
+        "de": "Postfach",
+        "es": "Bandeja de entrada",
+        "et": "Postkast",
+        "fi": "Postilaatikko",
+        "fr": "Boîte de réception",
+        "hu": "Bejövő üzenetek",
+        "is": "Pósthólf",
+        "it": "Posta in arrivo",
+        "lt": "Gautieji",
+        "lv": "Iesūtne",
+        "nl": "Postvak",
+        "no": "Innboks",
+        "pl": "Skrzynka odbiorcza",
+        "pt": "Caixa de entrada",
+        "ro": "Mesaje",
+        "sk": "Doručené",
+        "sv": "Inkorg",
+        "uk": "Вхідні"
+      },
+      "keywords": {
+        "en": [
+          "this notification",
+          "this reminder"
+        ],
+        "de": [
+          "diese Benachrichtigung",
+          "diese Erinnerung"
+        ]
+      },
+      "parent": "inbox",
+      "params": [
+        {
+          "name": "notificationId",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/inbox/{notificationId}"
+    },
+    {
+      "id": "agent",
+      "title": {
+        "en": "Agent",
+        "cs": "Agent",
+        "da": "Agent",
+        "de": "Agent",
+        "es": "Agente",
+        "et": "Agent",
+        "fi": "Agentti",
+        "fr": "Agent",
+        "hu": "Ügynök",
+        "is": "Aðstoðarmaður",
+        "it": "Agente",
+        "lt": "Agentas",
+        "lv": "Aģents",
+        "nl": "Agent",
+        "no": "Agent",
+        "pl": "Agent",
+        "pt": "Agente",
+        "ro": "Agent",
+        "sk": "Agent",
+        "sv": "Agent",
+        "uk": "Агент"
+      },
+      "keywords": {
+        "en": [
+          "agent",
+          "assistant",
+          "chat",
+          "AI"
+        ],
+        "de": [
+          "Agent",
+          "Assistent",
+          "Chat",
+          "KI"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/agent"
+    },
+    {
+      "id": "agent.history",
+      "title": {
+        "en": "Conversations",
+        "cs": "Konverzace",
+        "da": "Samtaler",
+        "de": "Unterhaltungen",
+        "es": "Conversaciones",
+        "et": "Vestlused",
+        "fi": "Keskustelut",
+        "fr": "Conversations",
+        "hu": "Beszélgetések",
+        "is": "Samtöl",
+        "it": "Conversazioni",
+        "lt": "Pokalbiai",
+        "lv": "Sarunas",
+        "nl": "Gesprekken",
+        "no": "Samtaler",
+        "pl": "Rozmowy",
+        "pt": "Conversas",
+        "ro": "Conversații",
+        "sk": "Konverzácie",
+        "sv": "Konversationer",
+        "uk": "Розмови"
+      },
+      "keywords": {
+        "en": [
+          "conversations",
+          "chat history",
+          "past chats"
+        ],
+        "de": [
+          "Unterhaltungen",
+          "Chatverlauf",
+          "frühere Chats"
+        ]
+      },
+      "parent": "agent",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "plus",
+      "title": {
+        "en": "Upgrade to Laddro Plus",
+        "cs": "Přejít na Laddro Plus",
+        "da": "Opgrader til Laddro Plus",
+        "de": "Auf Laddro Plus upgraden",
+        "es": "Mejorar a Laddro Plus",
+        "et": "Uuenda Laddro Plusile",
+        "fi": "Päivitä Laddro Plussaan",
+        "fr": "Passer à Laddro Plus",
+        "hu": "Váltás Laddro Plusra",
+        "is": "Uppfæra í Laddro Plus",
+        "it": "Passa a Laddro Plus",
+        "lt": "Pereiti prie Laddro Plus",
+        "lv": "Pāriet uz Laddro Plus",
+        "nl": "Upgraden naar Laddro Plus",
+        "no": "Oppgrader til Laddro Plus",
+        "pl": "Przejdź na Laddro Plus",
+        "pt": "Atualizar para Laddro Plus",
+        "ro": "Treci la Laddro Plus",
+        "sk": "Prejsť na Laddro Plus",
+        "sv": "Uppgradera till Laddro Plus",
+        "uk": "Перейти на Laddro Plus"
+      },
+      "keywords": {
+        "en": [
+          "upgrade",
+          "Laddro Plus",
+          "pricing",
+          "buy plus",
+          "subscribe"
+        ],
+        "de": [
+          "upgraden",
+          "Laddro Plus",
+          "Preise",
+          "Plus kaufen",
+          "abonnieren",
+          "Abo abschließen"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/my-plan/subscription",
+      "openOnly": true
+    },
+    {
+      "id": "settings",
+      "title": {
+        "en": "Profile",
+        "cs": "Profil",
+        "da": "Profil",
+        "de": "Profil",
+        "es": "Perfil",
+        "et": "Profiil",
+        "fi": "Profiili",
+        "fr": "Profil",
+        "hu": "Profil",
+        "is": "Prófíll",
+        "it": "Profilo",
+        "lt": "Profilis",
+        "lv": "Profils",
+        "nl": "Profiel",
+        "no": "Profil",
+        "pl": "Profil",
+        "pt": "Perfil",
+        "ro": "Profil",
+        "sk": "Profil",
+        "sv": "Profil",
+        "uk": "Профіль"
+      },
+      "keywords": {
+        "en": [
+          "settings",
+          "profile",
+          "account",
+          "preferences"
+        ],
+        "de": [
+          "Einstellungen",
+          "Profil",
+          "Konto"
+        ]
+      },
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account"
+    },
+    {
+      "id": "settings.account",
+      "title": {
+        "en": "Account details",
+        "cs": "Údaje účtu",
+        "da": "Kontooplysninger",
+        "de": "Kontodaten",
+        "es": "Datos de la cuenta",
+        "et": "Konto andmed",
+        "fi": "Tilin tiedot",
+        "fr": "Détails du compte",
+        "hu": "Fiókadatok",
+        "is": "Upplýsingar um aðgang",
+        "it": "Dettagli account",
+        "lt": "Paskyros duomenys",
+        "lv": "Konta dati",
+        "nl": "Accountgegevens",
+        "no": "Kontodetaljer",
+        "pl": "Dane konta",
+        "pt": "Detalhes da conta",
+        "ro": "Detaliile contului",
+        "sk": "Údaje účtu",
+        "sv": "Kontouppgifter",
+        "uk": "Дані облікового запису"
+      },
+      "keywords": {
+        "en": [
+          "account details",
+          "my name",
+          "my email"
+        ],
+        "de": [
+          "Kontodaten",
+          "mein Name",
+          "meine E-Mail"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/personal-details"
+    },
+    {
+      "id": "settings.account.edit",
+      "title": {
+        "en": "Edit profile",
+        "cs": "Upravit profil",
+        "da": "Rediger profil",
+        "de": "Profil bearbeiten",
+        "es": "Editar perfil",
+        "et": "Muuda profiili",
+        "fi": "Muokkaa profiilia",
+        "fr": "Modifier le profil",
+        "hu": "Profil szerkesztése",
+        "is": "Breyta prófíl",
+        "it": "Modifica profilo",
+        "lt": "Redaguoti profilį",
+        "lv": "Rediģēt profilu",
+        "nl": "Profiel bewerken",
+        "no": "Rediger profil",
+        "pl": "Edytuj profil",
+        "pt": "Editar perfil",
+        "ro": "Editează profilul",
+        "sk": "Upraviť profil",
+        "sv": "Redigera profil",
+        "uk": "Редагувати профіль"
+      },
+      "keywords": {
+        "en": [
+          "edit profile",
+          "change name",
+          "profile photo",
+          "avatar"
+        ],
+        "de": [
+          "Profil bearbeiten",
+          "Namen ändern",
+          "Profilbild",
+          "Avatar"
+        ]
+      },
+      "parent": "settings.account",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/personal-details/name"
+    },
+    {
+      "id": "settings.subscription",
+      "title": {
+        "en": "Subscription",
+        "cs": "Předplatné",
+        "da": "Abonnement",
+        "de": "Abo",
+        "es": "Suscripción",
+        "et": "Tellimus",
+        "fi": "Tilaus",
+        "fr": "Abonnement",
+        "hu": "Előfizetés",
+        "is": "Áskrift",
+        "it": "Abbonamento",
+        "lt": "Prenumerata",
+        "lv": "Abonements",
+        "nl": "Abonnement",
+        "no": "Abonnement",
+        "pl": "Subskrypcja",
+        "pt": "Subscrição",
+        "ro": "Abonament",
+        "sk": "Predplatné",
+        "sv": "Prenumeration",
+        "uk": "Підписка"
+      },
+      "keywords": {
+        "en": [
+          "my plan",
+          "subscription",
+          "billing",
+          "cancel subscription",
+          "manage plan",
+          "restore purchase"
+        ],
+        "de": [
+          "mein Plan",
+          "Abo",
+          "Abonnement",
+          "Abo kündigen",
+          "Rechnung",
+          "Kauf wiederherstellen"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/my-plan",
+      "openOnly": true
+    },
+    {
+      "id": "settings.referrals",
+      "title": {
+        "en": "Invite friends",
+        "cs": "Pozvat přátele",
+        "da": "Inviter venner",
+        "de": "Freunde einladen",
+        "es": "Invitar a amigos",
+        "et": "Kutsu sõpru",
+        "fi": "Kutsu ystäviä",
+        "fr": "Inviter des amis",
+        "hu": "Ismerősök meghívása",
+        "is": "Bjóða vinum",
+        "it": "Invita gli amici",
+        "lt": "Pakviesti draugus",
+        "lv": "Uzaicināt draugus",
+        "nl": "Nodig vrienden uit",
+        "no": "Inviter venner",
+        "pl": "Zaproś znajomych",
+        "pt": "Convidar amigos",
+        "ro": "Invită prieteni",
+        "sk": "Pozvať priateľov",
+        "sv": "Bjud in vänner",
+        "uk": "Запросити друзів"
+      },
+      "keywords": {
+        "en": [
+          "invite friends",
+          "referral",
+          "share Laddro"
+        ],
+        "de": [
+          "Freunde einladen",
+          "Empfehlung",
+          "Laddro teilen"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/referrals"
+    },
+    {
+      "id": "settings.referrals.code",
+      "title": {
+        "en": "Enter an invite link or code",
+        "cs": "Zadat odkaz nebo kód pozvánky",
+        "da": "Indtast et invitationslink eller en kode",
+        "de": "Einladungslink oder Code eingeben",
+        "es": "Introducir enlace o código",
+        "et": "Sisesta kutselink või kood",
+        "fi": "Syötä kutsulinkki tai koodi",
+        "fr": "Saisir un lien ou un code d’invitation",
+        "hu": "Meghívólink vagy kód megadása",
+        "is": "Sláðu inn boðstengil eða kóða",
+        "it": "Inserisci link o codice di invito",
+        "lt": "Įvesk pakvietimo nuorodą arba kodą",
+        "lv": "Ievadi uzaicinājuma saiti vai kodu",
+        "nl": "Uitnodigingslink of code invoeren",
+        "no": "Skriv inn invitasjonslenke eller kode",
+        "pl": "Wpisz link lub kod zaproszenia",
+        "pt": "Introduzir ligação ou código",
+        "ro": "Introdu un link sau cod de invitație",
+        "sk": "Zadať odkaz alebo kód pozvánky",
+        "sv": "Ange inbjudningslänk eller kod",
+        "uk": "Ввести посилання чи код запрошення"
+      },
+      "keywords": {
+        "en": [
+          "invite code",
+          "referral code",
+          "enter a code"
+        ],
+        "de": [
+          "Einladungscode",
+          "Empfehlungscode",
+          "Code eingeben"
+        ]
+      },
+      "parent": "settings.referrals",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/referrals/enter-a-referral-link"
+    },
+    {
+      "id": "settings.jobPreferences",
+      "title": {
+        "en": "Job preferences",
+        "cs": "Pracovní preference",
+        "da": "Jobpræferencer",
+        "de": "Jobpräferenzen",
+        "es": "Preferencias de empleo",
+        "et": "Tööeelistused",
+        "fi": "Työtoiveet",
+        "fr": "Préférences d’emploi",
+        "hu": "Álláspreferenciák",
+        "is": "Starfsóskir",
+        "it": "Preferenze di lavoro",
+        "lt": "Darbo nuostatos",
+        "lv": "Darba preferences",
+        "nl": "Vacaturevoorkeuren",
+        "no": "Jobbpreferanser",
+        "pl": "Preferencje pracy",
+        "pt": "Preferências de emprego",
+        "ro": "Preferințe de job",
+        "sk": "Pracovné preferencie",
+        "sv": "Jobbpreferenser",
+        "uk": "Побажання щодо роботи"
+      },
+      "keywords": {
+        "en": [
+          "job preferences",
+          "what jobs I want",
+          "job alerts settings"
+        ],
+        "de": [
+          "Jobpräferenzen",
+          "Wunschjob",
+          "Jobwünsche"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/jobs?settings=1"
+    },
+    {
+      "id": "settings.jobPreferences.title",
+      "title": {
+        "en": "Job title",
+        "cs": "Pracovní pozice",
+        "da": "Jobtitel",
+        "de": "Jobtitel",
+        "es": "Puesto",
+        "et": "Ametinimetus",
+        "fi": "Työnimike",
+        "fr": "Intitulé du poste",
+        "hu": "Pozíció",
+        "is": "Starfsheiti",
+        "it": "Ruolo",
+        "lt": "Pareigos",
+        "lv": "Amats",
+        "nl": "Functietitel",
+        "no": "Stillingstittel",
+        "pl": "Stanowisko",
+        "pt": "Cargo",
+        "ro": "Titlul postului",
+        "sk": "Pracovná pozícia",
+        "sv": "Jobbtitel",
+        "uk": "Посада"
+      },
+      "keywords": {
+        "en": [
+          "desired job title",
+          "target role"
+        ],
+        "de": [
+          "Wunschposition",
+          "Zielrolle",
+          "Jobtitel"
+        ]
+      },
+      "parent": "settings.jobPreferences",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.jobPreferences.location",
+      "title": {
+        "en": "Location",
+        "cs": "Místo",
+        "da": "Placering",
+        "de": "Ort",
+        "es": "Ubicación",
+        "et": "Asukoht",
+        "fi": "Sijainti",
+        "fr": "Lieu",
+        "hu": "Hely",
+        "is": "Staðsetning",
+        "it": "Località",
+        "lt": "Vieta",
+        "lv": "Atrašanās vieta",
+        "nl": "Locatie",
+        "no": "Sted",
+        "pl": "Lokalizacja",
+        "pt": "Localização",
+        "ro": "Locație",
+        "sk": "Miesto",
+        "sv": "Ort",
+        "uk": "Місце"
+      },
+      "keywords": {
+        "en": [
+          "job location",
+          "where I want to work",
+          "city"
+        ],
+        "de": [
+          "Arbeitsort",
+          "wo ich arbeiten will",
+          "Stadt"
+        ]
+      },
+      "parent": "settings.jobPreferences",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.jobPreferences.workplace",
+      "title": {
+        "en": "Workplace",
+        "cs": "Pracoviště",
+        "da": "Arbejdssted",
+        "de": "Arbeitsort",
+        "es": "Lugar de trabajo",
+        "et": "Töökoht",
+        "fi": "Työpaikka",
+        "fr": "Lieu de travail",
+        "hu": "Munkavégzés helye",
+        "is": "Vinnustaður",
+        "it": "Modalità di lavoro",
+        "lt": "Darbo vieta",
+        "lv": "Darba vieta",
+        "nl": "Werkplek",
+        "no": "Arbeidssted",
+        "pl": "Miejsce pracy",
+        "pt": "Local de trabalho",
+        "ro": "Loc de muncă",
+        "sk": "Pracovisko",
+        "sv": "Arbetsplats",
+        "uk": "Формат роботи"
+      },
+      "keywords": {
+        "en": [
+          "remote",
+          "hybrid",
+          "on site",
+          "workplace"
+        ],
+        "de": [
+          "Remote",
+          "Homeoffice",
+          "Hybrid",
+          "vor Ort"
+        ]
+      },
+      "parent": "settings.jobPreferences",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.onlineResume",
+      "title": {
+        "en": "Online resume",
+        "cs": "Online životopis",
+        "da": "Online CV",
+        "de": "Online-Lebenslauf",
+        "es": "CV en línea",
+        "et": "Veebi-CV",
+        "fi": "Verkkoansioluettelo",
+        "fr": "CV en ligne",
+        "hu": "Online önéletrajz",
+        "is": "Ferilskrá á netinu",
+        "it": "CV online",
+        "lt": "Internetinis CV",
+        "lv": "Tiešsaistes CV",
+        "nl": "Online cv",
+        "no": "CV på nett",
+        "pl": "CV online",
+        "pt": "Currículo online",
+        "ro": "CV online",
+        "sk": "Online životopis",
+        "sv": "Online-CV",
+        "uk": "Онлайн-резюме"
+      },
+      "keywords": {
+        "en": [
+          "online resume",
+          "resume website",
+          "public link",
+          "publish resume"
+        ],
+        "de": [
+          "Online-Lebenslauf",
+          "Lebenslauf-Website",
+          "öffentlicher Link",
+          "Lebenslauf veröffentlichen"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/resume-site"
+    },
+    {
+      "id": "settings.onlineResume.visibility",
+      "title": {
+        "en": "Search visibility",
+        "cs": "Viditelnost ve vyhledávání",
+        "da": "Synlighed i søgning",
+        "de": "Sichtbarkeit in Suchmaschinen",
+        "es": "Visibilidad en buscadores",
+        "et": "Nähtavus otsingus",
+        "fi": "Näkyvyys hakukoneissa",
+        "fr": "Visibilité dans les moteurs",
+        "hu": "Láthatóság a keresőkben",
+        "is": "Sýnileiki í leit",
+        "it": "Visibilità nei motori di ricerca",
+        "lt": "Matomumas paieškoje",
+        "lv": "Redzamība meklētājos",
+        "nl": "Zichtbaarheid in zoekmachines",
+        "no": "Synlighet i søk",
+        "pl": "Widoczność w wyszukiwarkach",
+        "pt": "Visibilidade nas pesquisas",
+        "ro": "Vizibilitate în căutare",
+        "sk": "Viditeľnosť vo vyhľadávaní",
+        "sv": "Synlighet i sök",
+        "uk": "Видимість у пошуку"
+      },
+      "keywords": {
+        "en": [
+          "search visibility",
+          "google indexing",
+          "hide from search"
+        ],
+        "de": [
+          "Sichtbarkeit in Suchmaschinen",
+          "Google",
+          "in der Suche verbergen"
+        ]
+      },
+      "parent": "settings.onlineResume",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/resume-site/visibility"
+    },
+    {
+      "id": "settings.onlineResume.content",
+      "title": {
+        "en": "Visible information",
+        "cs": "Viditelné údaje",
+        "da": "Synlige oplysninger",
+        "de": "Sichtbare Angaben",
+        "es": "Información visible",
+        "et": "Nähtav teave",
+        "fi": "Näkyvät tiedot",
+        "fr": "Informations visibles",
+        "hu": "Látható adatok",
+        "is": "Sýnilegar upplýsingar",
+        "it": "Informazioni visibili",
+        "lt": "Matoma informacija",
+        "lv": "Redzamā informācija",
+        "nl": "Zichtbare gegevens",
+        "no": "Synlig informasjon",
+        "pl": "Widoczne informacje",
+        "pt": "Informação visível",
+        "ro": "Informații vizibile",
+        "sk": "Viditeľné údaje",
+        "sv": "Synlig information",
+        "uk": "Видима інформація"
+      },
+      "keywords": {
+        "en": [
+          "visible information",
+          "show phone online",
+          "downloads on site"
+        ],
+        "de": [
+          "sichtbare Informationen",
+          "Telefon online zeigen",
+          "Downloads"
+        ]
+      },
+      "parent": "settings.onlineResume",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/resume-site/contact"
+    },
+    {
+      "id": "settings.notifications",
+      "title": {
+        "en": "Notifications",
+        "cs": "Oznámení",
+        "da": "Notifikationer",
+        "de": "Benachrichtigungen",
+        "es": "Notificaciones",
+        "et": "Teavitused",
+        "fi": "Ilmoitukset",
+        "fr": "Notifications",
+        "hu": "Értesítések",
+        "is": "Tilkynningar",
+        "it": "Notifiche",
+        "lt": "Pranešimai",
+        "lv": "Paziņojumi",
+        "nl": "Meldingen",
+        "no": "Varsler",
+        "pl": "Powiadomienia",
+        "pt": "Notificações",
+        "ro": "Notificări",
+        "sk": "Upozornenia",
+        "sv": "Aviseringar",
+        "uk": "Сповіщення"
+      },
+      "keywords": {
+        "en": [
+          "notification settings",
+          "push notifications",
+          "emails from Laddro",
+          "reminders settings",
+          "turn off notifications"
+        ],
+        "de": [
+          "Benachrichtigungseinstellungen",
+          "Push-Benachrichtigungen",
+          "E-Mails von Laddro",
+          "Benachrichtigungen ausschalten"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/notifications"
+    },
+    {
+      "id": "settings.appearance",
+      "title": {
+        "en": "Appearance",
+        "cs": "Vzhled",
+        "da": "Udseende",
+        "de": "Darstellung",
+        "es": "Apariencia",
+        "et": "Välimus",
+        "fi": "Ulkoasu",
+        "fr": "Apparence",
+        "hu": "Megjelenés",
+        "is": "Útlit",
+        "it": "Aspetto",
+        "lt": "Išvaizda",
+        "lv": "Izskats",
+        "nl": "Weergave",
+        "no": "Utseende",
+        "pl": "Wygląd",
+        "pt": "Aspeto",
+        "ro": "Aspect",
+        "sk": "Vzhľad",
+        "sv": "Utseende",
+        "uk": "Вигляд"
+      },
+      "keywords": {
+        "en": [
+          "appearance",
+          "dark mode",
+          "light mode",
+          "theme"
+        ],
+        "de": [
+          "Darstellung",
+          "Dark Mode",
+          "dunkler Modus",
+          "heller Modus",
+          "Design"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/appearance"
+    },
+    {
+      "id": "settings.appearance.accent",
+      "title": {
+        "en": "Accent color",
+        "cs": "Barva zvýraznění",
+        "da": "Accentfarve",
+        "de": "Akzentfarbe",
+        "es": "Color de acento",
+        "et": "Rõhuvärv",
+        "fi": "Korostusväri",
+        "fr": "Couleur d'accent",
+        "hu": "Kiemelő szín",
+        "is": "Áherslulitur",
+        "it": "Colore d'accento",
+        "lt": "Akcento spalva",
+        "lv": "Akcenta krāsa",
+        "nl": "Accentkleur",
+        "no": "Aksentfarge",
+        "pl": "Kolor akcentu",
+        "pt": "Cor de destaque",
+        "ro": "Culoare de accent",
+        "sk": "Akcentová farba",
+        "sv": "Accentfärg",
+        "uk": "Акцентний колір"
+      },
+      "keywords": {
+        "en": [
+          "accent color",
+          "app color",
+          "personalize"
+        ],
+        "de": [
+          "Akzentfarbe",
+          "App-Farbe",
+          "personalisieren"
+        ]
+      },
+      "parent": "settings.appearance",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/appearance/theme"
+    },
+    {
+      "id": "settings.appearance.fonts",
+      "title": {
+        "en": "App font",
+        "cs": "Písmo aplikace",
+        "da": "Appens skrifttype",
+        "de": "App-Schrift",
+        "es": "Fuente de la app",
+        "et": "Rakenduse font",
+        "fi": "Sovelluksen fontti",
+        "fr": "Police de l’app",
+        "hu": "Az app betűtípusa",
+        "is": "Leturgerð appsins",
+        "it": "Font dell’app",
+        "lt": "Programėlės šriftas",
+        "lv": "Lietotnes fonts",
+        "nl": "Lettertype van de app",
+        "no": "Appens skrifttype",
+        "pl": "Czcionka aplikacji",
+        "pt": "Tipo de letra da app",
+        "ro": "Fontul aplicației",
+        "sk": "Písmo aplikácie",
+        "sv": "Appens typsnitt",
+        "uk": "Шрифт застосунку"
+      },
+      "keywords": {
+        "en": [
+          "app font",
+          "text style"
+        ],
+        "de": [
+          "App-Schrift",
+          "Schriftart der App"
+        ]
+      },
+      "parent": "settings.appearance",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/appearance/text"
+    },
+    {
+      "id": "settings.appearance.icons",
+      "title": {
+        "en": "Icon style",
+        "cs": "Styl ikon",
+        "da": "Ikonstil",
+        "de": "Symbolstil",
+        "es": "Estilo de iconos",
+        "et": "Ikoonide stiil",
+        "fi": "Kuvaketyyli",
+        "fr": "Style des icônes",
+        "hu": "Ikonstílus",
+        "is": "Táknstíll",
+        "it": "Stile icone",
+        "lt": "Piktogramų stilius",
+        "lv": "Ikonu stils",
+        "nl": "Pictogramstijl",
+        "no": "Ikonstil",
+        "pl": "Styl ikon",
+        "pt": "Estilo dos ícones",
+        "ro": "Stilul pictogramelor",
+        "sk": "Štýl ikon",
+        "sv": "Ikonstil",
+        "uk": "Стиль значків"
+      },
+      "keywords": {
+        "en": [
+          "icon style",
+          "icons"
+        ],
+        "de": [
+          "Symbolstil",
+          "Icons"
+        ]
+      },
+      "parent": "settings.appearance",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.language",
+      "title": {
+        "en": "Language",
+        "cs": "Jazyk",
+        "da": "Sprog",
+        "de": "Sprache",
+        "es": "Idioma",
+        "et": "Keel",
+        "fi": "Kieli",
+        "fr": "Langue",
+        "hu": "Nyelv",
+        "is": "Tungumál",
+        "it": "Lingua",
+        "lt": "Kalba",
+        "lv": "Valoda",
+        "nl": "Taal",
+        "no": "Språk",
+        "pl": "Język",
+        "pt": "Idioma",
+        "ro": "Limbă",
+        "sk": "Jazyk",
+        "sv": "Språk",
+        "uk": "Мова"
+      },
+      "keywords": {
+        "en": [
+          "app language",
+          "change language",
+          "deutsch",
+          "english"
+        ],
+        "de": [
+          "App-Sprache",
+          "Sprache ändern",
+          "Deutsch",
+          "Englisch"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/languages"
+    },
+    {
+      "id": "settings.security",
+      "title": {
+        "en": "Sign-in & security",
+        "cs": "Přihlášení a zabezpečení",
+        "da": "Log ind og sikkerhed",
+        "de": "Anmeldung und Sicherheit",
+        "es": "Inicio de sesión y seguridad",
+        "et": "Sisselogimine ja turvalisus",
+        "fi": "Kirjautuminen ja tietoturva",
+        "fr": "Connexion et sécurité",
+        "hu": "Bejelentkezés és biztonság",
+        "is": "Innskráning og öryggi",
+        "it": "Accesso e sicurezza",
+        "lt": "Prisijungimas ir saugumas",
+        "lv": "Pierakstīšanās un drošība",
+        "nl": "Inloggen en beveiliging",
+        "no": "Pålogging og sikkerhet",
+        "pl": "Logowanie i bezpieczeństwo",
+        "pt": "Início de sessão e segurança",
+        "ro": "Conectare și securitate",
+        "sk": "Prihlásenie a zabezpečenie",
+        "sv": "Inloggning och säkerhet",
+        "uk": "Вхід і безпека"
+      },
+      "keywords": {
+        "en": [
+          "change email",
+          "my email",
+          "login",
+          "sign in",
+          "password",
+          "security"
+        ],
+        "de": [
+          "E-Mail ändern",
+          "meine E-Mail",
+          "Anmeldung",
+          "Passwort",
+          "Sicherheit"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/security-and-privacy",
+      "controls": [
+        "settings.security.email"
+      ],
+      "openOnly": true
+    },
+    {
+      "id": "settings.signIns",
+      "title": {
+        "en": "Sign-in methods",
+        "cs": "Způsoby přihlášení",
+        "da": "Logindmetoder",
+        "de": "Anmeldemethoden",
+        "es": "Métodos de inicio de sesión",
+        "et": "Sisselogimise viisid",
+        "fi": "Kirjautumistavat",
+        "fr": "Méthodes de connexion",
+        "hu": "Bejelentkezési módok",
+        "is": "Innskráningarleiðir",
+        "it": "Metodi di accesso",
+        "lt": "Prisijungimo būdai",
+        "lv": "Pierakstīšanās veidi",
+        "nl": "Inlogmethoden",
+        "no": "Påloggingsmetoder",
+        "pl": "Metody logowania",
+        "pt": "Métodos de início de sessão",
+        "ro": "Metode de conectare",
+        "sk": "Spôsoby prihlásenia",
+        "sv": "Inloggningsmetoder",
+        "uk": "Способи входу"
+      },
+      "keywords": {
+        "en": [
+          "sign-in methods",
+          "link google",
+          "sign in with apple",
+          "linked accounts"
+        ],
+        "de": [
+          "Anmeldemethoden",
+          "Google verknüpfen",
+          "Mit Apple anmelden",
+          "verknüpfte Konten"
+        ]
+      },
+      "parent": "settings.security",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/manage-accounts",
+      "openOnly": true
+    },
+    {
+      "id": "settings.signIns.provider",
+      "title": {
+        "en": "Sign-in methods",
+        "cs": "Způsoby přihlášení",
+        "da": "Logindmetoder",
+        "de": "Anmeldemethoden",
+        "es": "Métodos de inicio de sesión",
+        "et": "Sisselogimise viisid",
+        "fi": "Kirjautumistavat",
+        "fr": "Méthodes de connexion",
+        "hu": "Bejelentkezési módok",
+        "is": "Innskráningarleiðir",
+        "it": "Metodi di accesso",
+        "lt": "Prisijungimo būdai",
+        "lv": "Pierakstīšanās veidi",
+        "nl": "Inlogmethoden",
+        "no": "Påloggingsmetoder",
+        "pl": "Metody logowania",
+        "pt": "Métodos de início de sessão",
+        "ro": "Metode de conectare",
+        "sk": "Spôsoby prihlásenia",
+        "sv": "Inloggningsmetoder",
+        "uk": "Способи входу"
+      },
+      "keywords": {
+        "en": [
+          "unlink google",
+          "unlink apple",
+          "linkedin sign-in",
+          "microsoft sign-in"
+        ],
+        "de": [
+          "Google trennen",
+          "Apple trennen",
+          "LinkedIn-Anmeldung",
+          "Microsoft-Anmeldung"
+        ]
+      },
+      "parent": "settings.signIns",
+      "params": [
+        {
+          "name": "provider",
+          "required": true
+        }
+      ],
+      "platforms": [
+        "ios"
+      ],
+      "openOnly": true
+    },
+    {
+      "id": "settings.privacy",
+      "title": {
+        "en": "Privacy & data",
+        "cs": "Soukromí a data",
+        "da": "Privatliv og data",
+        "de": "Datenschutz und Daten",
+        "es": "Privacidad y datos",
+        "et": "Privaatsus ja andmed",
+        "fi": "Yksityisyys ja tiedot",
+        "fr": "Confidentialité et données",
+        "hu": "Adatvédelem és adatok",
+        "is": "Persónuvernd og gögn",
+        "it": "Privacy e dati",
+        "lt": "Privatumas ir duomenys",
+        "lv": "Privātums un dati",
+        "nl": "Privacy en gegevens",
+        "no": "Personvern og data",
+        "pl": "Prywatność i dane",
+        "pt": "Privacidade e dados",
+        "ro": "Confidențialitate și date",
+        "sk": "Súkromie a údaje",
+        "sv": "Integritet och data",
+        "uk": "Конфіденційність і дані"
+      },
+      "keywords": {
+        "en": [
+          "privacy",
+          "my data",
+          "privacy policy",
+          "terms"
+        ],
+        "de": [
+          "Datenschutz",
+          "meine Daten",
+          "Datenschutzerklärung",
+          "AGB"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "settings.privacy.dataExport",
+        "settings.privacy.deleteAccount"
+      ],
+      "openOnly": true
+    },
+    {
+      "id": "settings.dataExport",
+      "title": {
+        "en": "Download a copy of my data",
+        "cs": "Stáhnout kopii mých dat",
+        "da": "Download en kopi af mine data",
+        "de": "Eine Kopie meiner Daten herunterladen",
+        "es": "Descargar una copia de mis datos",
+        "et": "Laadi alla koopia minu andmetest",
+        "fi": "Lataa kopio tiedoistani",
+        "fr": "Télécharger une copie de mes données",
+        "hu": "Adataim másolatának letöltése",
+        "is": "Sækja afrit af gögnunum mínum",
+        "it": "Scarica una copia dei miei dati",
+        "lt": "Atsisiųsti mano duomenų kopiją",
+        "lv": "Lejupielādēt manu datu kopiju",
+        "nl": "Een kopie van mijn gegevens downloaden",
+        "no": "Last ned en kopi av dataene mine",
+        "pl": "Pobierz kopię moich danych",
+        "pt": "Transferir uma cópia dos meus dados",
+        "ro": "Descarcă o copie a datelor mele",
+        "sk": "Stiahnuť kópiu mojich údajov",
+        "sv": "Ladda ner en kopia av mina data",
+        "uk": "Завантажити копію моїх даних"
+      },
+      "keywords": {
+        "en": [
+          "download my data",
+          "export data",
+          "gdpr copy"
+        ],
+        "de": [
+          "meine Daten herunterladen",
+          "Daten exportieren",
+          "DSGVO Auskunft"
+        ]
+      },
+      "parent": "settings.privacy",
+      "params": [],
+      "platforms": [
+        "ios"
+      ],
+      "controls": [
+        "settings.privacy.dataExport"
+      ],
+      "focus": "settings.privacy.dataExport",
+      "openOnly": true
+    },
+    {
+      "id": "settings.deleteAccount",
+      "title": {
+        "en": "Delete account",
+        "cs": "Smazat účet",
+        "da": "Slet konto",
+        "de": "Konto löschen",
+        "es": "Eliminar cuenta",
+        "et": "Kustuta konto",
+        "fi": "Poista tili",
+        "fr": "Supprimer le compte",
+        "hu": "Fiók törlése",
+        "is": "Eyða reikningi",
+        "it": "Elimina account",
+        "lt": "Ištrinti paskyrą",
+        "lv": "Dzēst kontu",
+        "nl": "Account verwijderen",
+        "no": "Slett konto",
+        "pl": "Usuń konto",
+        "pt": "Eliminar conta",
+        "ro": "Șterge contul",
+        "sk": "Zmazať účet",
+        "sv": "Radera konto",
+        "uk": "Видалити акаунт"
+      },
+      "keywords": {
+        "en": [
+          "delete account",
+          "close my account",
+          "remove my account"
+        ],
+        "de": [
+          "Konto löschen",
+          "Account löschen",
+          "Konto schließen"
+        ]
+      },
+      "parent": "settings.privacy",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/delete-account",
+      "controls": [
+        "settings.privacy.deleteAccount"
+      ],
+      "focus": "settings.privacy.deleteAccount",
+      "openOnly": true
+    },
+    {
+      "id": "settings.connections",
+      "title": {
+        "en": "Connected apps",
+        "cs": "Propojené aplikace",
+        "da": "Forbundne apps",
+        "de": "Verbundene Apps",
+        "es": "Aplicaciones conectadas",
+        "et": "Ühendatud rakendused",
+        "fi": "Yhdistetyt sovellukset",
+        "fr": "Applications connectées",
+        "hu": "Kapcsolt alkalmazások",
+        "is": "Tengd forrit",
+        "it": "App connesse",
+        "lt": "Prijungtos programėlės",
+        "lv": "Pievienotās lietotnes",
+        "nl": "Gekoppelde apps",
+        "no": "Tilkoblede apper",
+        "pl": "Połączone aplikacje",
+        "pt": "Aplicações ligadas",
+        "ro": "Aplicații conectate",
+        "sk": "Pripojené aplikácie",
+        "sv": "Anslutna appar",
+        "uk": "Підключені застосунки"
+      },
+      "keywords": {
+        "en": [
+          "connected apps",
+          "integrations",
+          "ChatGPT",
+          "Claude"
+        ],
+        "de": [
+          "verbundene Apps",
+          "Integrationen",
+          "ChatGPT",
+          "Claude"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/connections"
+    },
+    {
+      "id": "emailImport.settings",
+      "title": {
+        "en": "Job email import",
+        "cs": "Import pracovních e-mailů",
+        "da": "Import af jobmails",
+        "de": "Bewerbungsmails importieren",
+        "es": "Importar correos de empleo",
+        "et": "Tööotsingu kirjade import",
+        "fi": "Työnhakuviestien tuonti",
+        "fr": "Import des e-mails de candidature",
+        "hu": "Álláskeresési e-mailek importálása",
+        "is": "Innflutningur á atvinnupósti",
+        "it": "Importa email di lavoro",
+        "lt": "Darbo laiškų importas",
+        "lv": "Darba e-pastu imports",
+        "nl": "Sollicitatiemails importeren",
+        "no": "Import av e-post om jobb",
+        "pl": "Import e-maili o pracy",
+        "pt": "Importação de e-mails de emprego",
+        "ro": "Import din e-mailurile despre joburi",
+        "sk": "Import pracovných e-mailov",
+        "sv": "Import av jobbmejl",
+        "uk": "Імпорт листів про роботу"
+      },
+      "keywords": {
+        "en": [
+          "email import",
+          "import job emails",
+          "connect gmail",
+          "connect outlook"
+        ],
+        "de": [
+          "E-Mail-Import",
+          "Bewerbungs-E-Mails importieren",
+          "Gmail verbinden",
+          "Outlook verbinden"
+        ]
+      },
+      "parent": "settings.connections",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "emailImport.privacy",
+      "title": {
+        "en": "Email privacy",
+        "cs": "Soukromí e-mailu",
+        "da": "Privatliv for mails",
+        "de": "Datenschutz bei E-Mails",
+        "es": "Privacidad del correo",
+        "et": "Kirjade privaatsus",
+        "fi": "Sähköpostin tietosuoja",
+        "fr": "Confidentialité des e-mails",
+        "hu": "E-mail-adatvédelem",
+        "is": "Persónuvernd í pósti",
+        "it": "Privacy delle email",
+        "lt": "El. pašto privatumas",
+        "lv": "E-pasta privātums",
+        "nl": "Privacy van je mail",
+        "no": "Personvern for e-post",
+        "pl": "Prywatność e-maili",
+        "pt": "Privacidade do e-mail",
+        "ro": "Confidențialitatea e-mailurilor",
+        "sk": "Súkromie e-mailu",
+        "sv": "Integritet för e-post",
+        "uk": "Конфіденційність пошти"
+      },
+      "keywords": {
+        "en": [
+          "what does the import read",
+          "email privacy"
+        ],
+        "de": [
+          "was liest der Import",
+          "E-Mail-Datenschutz"
+        ]
+      },
+      "parent": "emailImport.settings",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "emailImport.forwarding",
+      "title": {
+        "en": "Forward job emails",
+        "cs": "Přeposílat pracovní e-maily",
+        "da": "Videresend jobmails",
+        "de": "Bewerbungsmails weiterleiten",
+        "es": "Reenviar correos de empleo",
+        "et": "Saada tööotsingu kirjad edasi",
+        "fi": "Lähetä työnhakuviestit edelleen",
+        "fr": "Transférer tes e-mails de candidature",
+        "hu": "Álláskeresési e-mailek továbbítása",
+        "is": "Áframsenda atvinnupóst",
+        "it": "Inoltra le email di lavoro",
+        "lt": "Persiųsti darbo laiškus",
+        "lv": "Pāradresēt darba e-pastus",
+        "nl": "Sollicitatiemails doorsturen",
+        "no": "Videresend e-post om jobb",
+        "pl": "Przekazuj e-maile o pracy",
+        "pt": "Reencaminhar e-mails de emprego",
+        "ro": "Redirecționează e-mailurile despre joburi",
+        "sk": "Preposielať pracovné e-maily",
+        "sv": "Vidarebefordra jobbmejl",
+        "uk": "Пересилати листи про роботу"
+      },
+      "keywords": {
+        "en": [
+          "forward emails",
+          "forwarding address"
+        ],
+        "de": [
+          "E-Mails weiterleiten",
+          "Weiterleitungsadresse"
+        ]
+      },
+      "parent": "emailImport.settings",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "emailImport.review",
+      "title": {
+        "en": "Needs a look",
+        "cs": "Ke kontrole",
+        "da": "Skal kigges på",
+        "de": "Zu prüfen",
+        "es": "Por revisar",
+        "et": "Vajab ülevaatamist",
+        "fi": "Tarkistettavaa",
+        "fr": "À vérifier",
+        "hu": "Átnézendő",
+        "is": "Þarf að skoða",
+        "it": "Da controllare",
+        "lt": "Reikia peržiūrėti",
+        "lv": "Jāpārskata",
+        "nl": "Even nakijken",
+        "no": "Må ses på",
+        "pl": "Do sprawdzenia",
+        "pt": "Para rever",
+        "ro": "De verificat",
+        "sk": "Na kontrolu",
+        "sv": "Behöver granskas",
+        "uk": "Треба переглянути"
+      },
+      "keywords": {
+        "en": [
+          "needs a look",
+          "unsure emails",
+          "review import"
+        ],
+        "de": [
+          "Bitte prüfen",
+          "unsichere E-Mails",
+          "Import prüfen"
+        ]
+      },
+      "parent": "emailImport.settings",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.help",
+      "title": {
+        "en": "Help & feedback",
+        "cs": "Nápověda a zpětná vazba",
+        "da": "Hjælp og feedback",
+        "de": "Hilfe und Feedback",
+        "es": "Ayuda y comentarios",
+        "et": "Abi ja tagasiside",
+        "fi": "Ohjeet ja palaute",
+        "fr": "Aide et avis",
+        "hu": "Súgó és visszajelzés",
+        "is": "Hjálp og endurgjöf",
+        "it": "Aiuto e feedback",
+        "lt": "Pagalba ir atsiliepimai",
+        "lv": "Palīdzība un atsauksmes",
+        "nl": "Hulp en feedback",
+        "no": "Hjelp og tilbakemelding",
+        "pl": "Pomoc i opinie",
+        "pt": "Ajuda e feedback",
+        "ro": "Ajutor și feedback",
+        "sk": "Pomoc a spätná väzba",
+        "sv": "Hjälp och feedback",
+        "uk": "Допомога й відгуки"
+      },
+      "keywords": {
+        "en": [
+          "help",
+          "support",
+          "feedback",
+          "contact Laddro"
+        ],
+        "de": [
+          "Hilfe",
+          "Support",
+          "Feedback",
+          "Laddro kontaktieren"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "web": "/your-account/resources"
+    },
+    {
+      "id": "settings.help.contact",
+      "title": {
+        "en": "Get help",
+        "cs": "Získat pomoc",
+        "da": "Få hjælp",
+        "de": "Hilfe erhalten",
+        "es": "Obtener ayuda",
+        "et": "Saa abi",
+        "fi": "Hae apua",
+        "fr": "Obtenir de l’aide",
+        "hu": "Segítség kérése",
+        "is": "Fá aðstoð",
+        "it": "Ricevi aiuto",
+        "lt": "Gauti pagalbos",
+        "lv": "Saņemt palīdzību",
+        "nl": "Hulp krijgen",
+        "no": "Få hjelp",
+        "pl": "Uzyskaj pomoc",
+        "pt": "Obter ajuda",
+        "ro": "Obține ajutor",
+        "sk": "Získať pomoc",
+        "sv": "Få hjälp",
+        "uk": "Отримати допомогу"
+      },
+      "keywords": {
+        "en": [
+          "get help",
+          "ask support",
+          "report a problem"
+        ],
+        "de": [
+          "Hilfe bekommen",
+          "Support fragen",
+          "Problem melden"
+        ]
+      },
+      "parent": "settings.help",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.help.feedback",
+      "title": {
+        "en": "Share feedback",
+        "cs": "Sdílet zpětnou vazbu",
+        "da": "Del feedback",
+        "de": "Feedback geben",
+        "es": "Enviar comentarios",
+        "et": "Jaga tagasisidet",
+        "fi": "Anna palautetta",
+        "fr": "Donner ton avis",
+        "hu": "Visszajelzés küldése",
+        "is": "Senda endurgjöf",
+        "it": "Condividi feedback",
+        "lt": "Pasidalyti atsiliepimu",
+        "lv": "Dalīties atsauksmēs",
+        "nl": "Feedback delen",
+        "no": "Del tilbakemelding",
+        "pl": "Podziel się opinią",
+        "pt": "Enviar feedback",
+        "ro": "Trimite feedback",
+        "sk": "Zdieľať spätnú väzbu",
+        "sv": "Dela feedback",
+        "uk": "Залишити відгук"
+      },
+      "keywords": {
+        "en": [
+          "share feedback",
+          "suggest a feature"
+        ],
+        "de": [
+          "Feedback geben",
+          "Funktion vorschlagen"
+        ]
+      },
+      "parent": "settings.help",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "settings.about",
+      "title": {
+        "en": "About Laddro",
+        "cs": "O aplikaci Laddro",
+        "da": "Om Laddro",
+        "de": "Über Laddro",
+        "es": "Acerca de Laddro",
+        "et": "Laddrost",
+        "fi": "Tietoja Laddrosta",
+        "fr": "À propos de Laddro",
+        "hu": "A Laddróról",
+        "is": "Um Laddro",
+        "it": "Informazioni su Laddro",
+        "lt": "Apie Laddro",
+        "lv": "Par Laddro",
+        "nl": "Over Laddro",
+        "no": "Om Laddro",
+        "pl": "O Laddro",
+        "pt": "Sobre o Laddro",
+        "ro": "Despre Laddro",
+        "sk": "O aplikácii Laddro",
+        "sv": "Om Laddro",
+        "uk": "Про Laddro"
+      },
+      "keywords": {
+        "en": [
+          "about",
+          "version",
+          "app version"
+        ],
+        "de": [
+          "Über Laddro",
+          "Version",
+          "App-Version"
+        ]
+      },
+      "parent": "settings",
+      "params": [],
+      "platforms": [
+        "ios"
+      ]
+    }
+  ]
+}

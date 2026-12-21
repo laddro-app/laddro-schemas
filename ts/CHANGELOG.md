@@ -3,6 +3,21 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.0 — 2026-12-21
+
+### Added (agent)
+- `agent/destinations.v1.json`: the navigation map, every place of the app
+  the Agent can open (tabs, pushed pages, sheets, every settings page,
+  builder sections and Customize pages, documents, applications, jobs,
+  notes, inbox, plan). Each has an `id` (what a screen pill's `open`
+  names), a `title` in all 21 locales, `keywords` (en, de) for matching,
+  `params` with a `parent` opened when a required one is missing,
+  `platforms` and the `web` path, optional `controls` the app can
+  spotlight (`focus` = spotlit on arrival) and `openOnly` (the Agent only
+  opens it, never acts there). `aliases` keep the first pill ids
+  (`myPlan`, `security`, `deleteAccount`). Checked by
+  `scripts/validate-agent-destinations.mjs`.
+
 ## 0.21.0 — 2026-12-19
 
 ### Added (resume, cover letter)
