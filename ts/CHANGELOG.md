@@ -3,6 +3,14 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.1 — 2026-12-21
+
+### Changed (agent)
+- `agent/destinations.v1.json`: `settings.dataExport` is no longer
+  `openOnly`. The Agent may request a copy of the person's own data (emailed
+  as a zip), only through its confirm card; the page stays a place it can
+  open too. The plan, sign-in and account deletion stay open-only.
+
 ## 0.22.0 — 2026-12-21
 
 ### Added (agent)

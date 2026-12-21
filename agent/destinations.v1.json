@@ -3809,8 +3809,7 @@
       "controls": [
         "settings.privacy.dataExport"
       ],
-      "focus": "settings.privacy.dataExport",
-      "openOnly": true
+      "focus": "settings.privacy.dataExport"
     },
     {
       "id": "settings.deleteAccount",
