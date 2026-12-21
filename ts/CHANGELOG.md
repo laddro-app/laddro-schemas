@@ -32,6 +32,12 @@ This package follows [Semantic Versioning](https://semver.org/).
   modern_look, fit_one_page, add_job, group_skills, suggest_skills,
   rewrite_summary).
 
+- `skip_question` ("Skip this question") and `use_what_i_have` ("Use what
+  I have"), skill `create-resume`: the ways out of a first resume's
+  question card. On no page: the server sends them as `suggestions` with
+  the builder's question set on an empty or unfinished resume (contract
+  CONTRACT-Laddro-Agent-Stream.md, section 11.1).
+
 ### Removed (agent)
 - `pages.overviewInProgress`: replaced by `stages.inProgress` (no app read it).
 
