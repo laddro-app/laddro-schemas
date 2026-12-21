@@ -38,6 +38,24 @@ for (const action of doc.actions) {
 for (const [page, list] of Object.entries(doc.pages)) {
   for (const id of list) if (!ids.has(id)) errors.push(`pages.${page}: unknown action ${id}`);
 }
+const STAGES = ['noResume', 'inProgress', 'ready'];
+for (const stage of STAGES) if (!doc.stages?.[stage]) errors.push(`stages.${stage}: missing`);
+for (const [stage, spec] of Object.entries(doc.stages ?? {})) {
+  if (!STAGES.includes(stage)) errors.push(`stages.${stage}: unknown stage`);
+  for (const field of ['heading', 'outOfScope']) {
+    if (!spec[field]) continue;
+    for (const locale of doc.locales) {
+      if (!spec[field][locale]?.trim()) errors.push(`stages.${stage}: ${field} has no ${locale}`);
+    }
+  }
+  if (!!spec.heading !== !!spec.actions) errors.push(`stages.${stage}: heading and actions go together`);
+  for (const id of spec.actions ?? []) if (!ids.has(id)) errors.push(`stages.${stage}: unknown action ${id}`);
+}
+// Only the app runs these: never a turn.
+for (const action of doc.actions) {
+  const appRun = ['resumeFile', 'templatePicker'].includes(action.destination);
+  if (appRun !== (action.engine.endpoint === 'app')) errors.push(`${action.id}: destination ${action.destination} and engine ${action.engine.endpoint} disagree`);
+}
 for (const [trigger, id] of Object.entries(doc.notifications)) {
   if (!ids.has(id)) errors.push(`notifications.${trigger}: unknown action ${id}`);
 }
@@ -46,4 +64,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`agent/actions.v1.json: ${ids.size} actions, ${Object.keys(doc.pages).length} pages OK`);
+console.log(`agent/actions.v1.json: ${ids.size} actions, ${Object.keys(doc.pages).length} pages, ${Object.keys(doc.stages).length} stages OK`);

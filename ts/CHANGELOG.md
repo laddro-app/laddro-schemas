@@ -3,6 +3,26 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.3 — 2026-12-21
+
+### Added (agent)
+- `agent/actions.v1.json` `stages`: the empty Agent follows the account's
+  stage (GET /overview/cards `stage`). `noResume` (every page): heading
+  "Let’s create your first resume", chips Upload my resume, Build it with
+  me, Start from a template, and `outOfScope`, the one line the Agent says
+  to anything else before the first resume. `inProgress` (the Overview):
+  "Let’s finish your resume" with finish / put in order / bullets / ATS.
+  `ready`: the page's own chips and title.
+- Actions `upload_resume` (destination `resumeFile`: the file picker or
+  drop area, then the import), `start_from_template` (`templatePicker`),
+  both run by the app (`engine.endpoint` `app`, never a turn);
+  `build_first_resume` (create-resume in the new resume's builder);
+  `organize_resume` (skill `organize-resume`: one card that puts sections,
+  entries, skills and dates in order without changing a word).
+
+### Removed (agent)
+- `pages.overviewInProgress`: replaced by `stages.inProgress` (no app read it).
+
 ## 0.22.2 — 2026-12-21
 
 ### Added (agent)
