@@ -51,6 +51,10 @@ for (const [stage, spec] of Object.entries(doc.stages ?? {})) {
   if (!!spec.heading !== !!spec.actions) errors.push(`stages.${stage}: heading and actions go together`);
   for (const id of spec.actions ?? []) if (!ids.has(id)) errors.push(`stages.${stage}: unknown action ${id}`);
 }
+for (const [page, heading] of Object.entries(doc.pageHeadings ?? {})) {
+  if (!doc.pages[page]) errors.push(`pageHeadings.${page}: unknown page`);
+  for (const locale of doc.locales) if (!heading[locale]?.trim()) errors.push(`pageHeadings.${page}: no ${locale}`);
+}
 // Only the app runs these: never a turn.
 for (const action of doc.actions) {
   const appRun = ['resumeFile', 'templatePicker'].includes(action.destination);

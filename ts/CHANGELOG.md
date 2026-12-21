@@ -22,6 +22,16 @@ This package follows [Semantic Versioning](https://semver.org/).
   `organize_resume` (skill `organize-resume`: one card that puts sections,
   entries, skills and dates in order without changing a word).
 
+- The builder's Agent follows where the person is: pages
+  `builderResumeEmpty` (no content yet, on any tab: Build it with me,
+  Upload my resume), `builderCustomizeTemplates` / `Style` / `Layout`
+  (the Customize tabs), `builderSectionEmployment` / `Skills` / `Summary`
+  (that section open), each with its own chips and a `pageHeadings` title;
+  12 actions for them (fill_resume_with_me, suggest_template,
+  templates_with_photo, ats_template, pick_font, suggest_colors,
+  modern_look, fit_one_page, add_job, group_skills, suggest_skills,
+  rewrite_summary).
+
 ### Removed (agent)
 - `pages.overviewInProgress`: replaced by `stages.inProgress` (no app read it).
 
