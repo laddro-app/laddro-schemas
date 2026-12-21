@@ -68,9 +68,37 @@
             "undone": false
           }
         ],
+        "suggestions": [
+          {
+            "actionId": "skip_question",
+            "label": "Skip this question",
+            "message": "Skip this question for now.",
+            "requires": [
+              "resume"
+            ]
+          },
+          {
+            "actionId": "use_what_i_have",
+            "label": "Use what I have",
+            "message": "Draft my resume with what I have told you so far.",
+            "requires": [
+              "resume"
+            ]
+          },
+          {
+            "actionId": "upload_resume",
+            "label": "Upload my resume",
+            "message": "Import my resume from a file."
+          }
+        ],
         "createdAt": "2026-12-21T09:00:00.000Z"
       }
     ],
+    "job": null,
+    "pending": {
+      "cards": [],
+      "operations": []
+    },
     "creation": {
       "active": true,
       "done": false,
