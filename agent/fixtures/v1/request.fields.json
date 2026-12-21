@@ -16,6 +16,7 @@
     "locale",
     "message",
     "onCopy",
+    "origin",
     "page",
     "pages",
     "platform",

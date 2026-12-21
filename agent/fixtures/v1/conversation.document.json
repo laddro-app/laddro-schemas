@@ -1,4 +1,6 @@
 {
+  "onCopy": false,
+  "copyOf": null,
   "conversation": {
     "id": "c72b7cc8-5c43-4128-941b-f6ca56a54f6c",
     "documentKind": "resume",
@@ -8,6 +10,7 @@
         "id": "m-1",
         "role": "user",
         "text": "Frontend Engineer · Acme · Mar 2021 – now · Berlin",
+        "origin": "answers",
         "answers": {
           "setId": "qs-00000006",
           "items": [

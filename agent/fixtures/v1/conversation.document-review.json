@@ -1,4 +1,6 @@
 {
+  "onCopy": true,
+  "copyOf": "00000000-0000-4000-8000-000000000016",
   "conversation": {
     "id": "c72b7cc8-5c43-4128-941b-f6ca56a54f6c",
     "documentKind": "resume",
@@ -42,6 +44,13 @@
             "status": "skipped"
           }
         ],
+        "createdAt": "2026-12-21T09:00:00.000Z"
+      },
+      {
+        "id": "m-d",
+        "role": "user",
+        "text": "Applied 1 of 2 changes",
+        "origin": "dock",
         "createdAt": "2026-12-21T09:00:00.000Z"
       },
       {
@@ -96,7 +105,7 @@
             "status": "proposed"
           }
         ],
-        "proposalId": "00000000-0000-4000-8000-000000000016",
+        "proposalId": "00000000-0000-4000-8000-000000000017",
         "operations": [
           {
             "conversationId": "c72b7cc8-5c43-4128-941b-f6ca56a54f6c",
@@ -167,7 +176,7 @@
         },
         {
           "messageId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
-          "proposalId": "00000000-0000-4000-8000-000000000016",
+          "proposalId": "00000000-0000-4000-8000-000000000017",
           "change": {
             "id": "cmxvsnx97s5",
             "kind": "edit",
