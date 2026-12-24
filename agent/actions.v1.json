@@ -1,5 +1,5 @@
 {
-  "$comment": "Laddro Agent quick actions: the ONE registry for iOS, web and the backend (obsidian CONTRACT-Laddro-Agent-Actions.md, section B). `label` is the chip, `message` what is written into the composer and sent ({role} and {company} in messageWithJob). `requires` must exist before Send: resume is always filled with the page's resume or the DEFAULT resume (rule B0.1, never asked); every other required kind has a `missing` box that opens instead of a question. `destination` is where the message runs; `engine` is the turn it becomes. `pages` lists the chips per page in order; `notifications` maps a reminder action to its id. `fillIn` chips are starters the person finishes before sending. iOS generates Laddro/App/Agent/Data/AgentActions.generated.swift from this file (scripts/generate-agent-actions.py). `stages` follows the account's stage (GET /overview/cards `stage`): `heading` is the empty Agent's title and `actions` its chips, on every page when `everywhere`, else on the Overview only; a stage without them (`ready`) keeps the page's own chips and the app's own title. `outOfScope` is the one line the Agent says when asked for anything else before the first resume. Destination `resumeFile` (the file picker / drop area, then the import) and `templatePicker` (the template picker) run in the app (`engine.endpoint` `app`), never as a turn. `pageHeadings` is the empty Agent's title on a page that has its own (a builder tab or section, an empty resume); others keep the app's own. Builder pages follow where the person is: builderResumeEmpty (no content yet, whatever tab), builderCustomizeTemplates/Style/Layout (Customize tabs), builderSectionEmployment/Skills/Summary (that section open), else builderResume.",
+  "$comment": "Laddro Agent quick actions: the ONE registry for iOS, web and the backend (obsidian CONTRACT-Laddro-Agent-Actions.md, section B). `label` is the chip, `message` what is written into the composer and sent ({role} and {company} in messageWithJob). `requires` must exist before Send: resume is always filled with the page's resume or the DEFAULT resume (rule B0.1, never asked); every other required kind has a `missing` box that opens instead of a question. `destination` is where the message runs; `engine` is the turn it becomes. `pages` lists the chips per page in order; `notifications` maps a reminder action to its id. `fillIn` chips are starters the person finishes before sending. iOS generates Laddro/App/Agent/Data/AgentActions.generated.swift from this file (scripts/generate-agent-actions.py). `stages` follows the account's stage (GET /overview/cards `stage`): `heading` is the empty Agent's title and `actions` its chips, on every page when `everywhere`, else on the Overview only; a stage without them (`ready`) keeps the page's own chips and the app's own title. `outOfScope` is the one line the Agent says when asked for anything else before the first resume. Destination `resumeFile` (the file picker / drop area, then the import) and `templatePicker` (the template picker) run in the app (`engine.endpoint` `app`), never as a turn. `pageHeadings` is the empty Agent's title on a page that has its own (a builder tab or section, an empty resume); others keep the app's own. Builder pages follow where the person is: builderResumeEmpty (no content yet, whatever tab), builderCustomizeTemplates/Style/Layout (Customize tabs), builderSectionEmployment/Skills/Summary (that section open), else builderResume. `icons` is the closed list of icon words an action may name; each client maps every word to its own icon set (skip = a jump forward, >>: iOS LDIcon.fastForward, Android LaddroIcons.Line.FastForward, web fast-forward), and an icon word it does not know falls back to its own default, never a crash.",
   "version": 1,
   "locales": [
     "en",
@@ -42,6 +42,27 @@
     "prepare",
     "resumeFile",
     "templatePicker"
+  ],
+  "icons": [
+    "briefcase",
+    "chart",
+    "chat",
+    "design",
+    "doc",
+    "download",
+    "folder",
+    "list",
+    "mail",
+    "note",
+    "palette",
+    "pencil",
+    "photo",
+    "plus",
+    "search",
+    "send",
+    "skip",
+    "target",
+    "text"
   ],
   "actions": [
     {
@@ -1141,7 +1162,7 @@
     {
       "id": "skip_question",
       "kind": "quick",
-      "icon": "send",
+      "icon": "skip",
       "label": {
         "en": "Skip this question",
         "cs": "Přeskočit tuto otázku",

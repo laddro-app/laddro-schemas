@@ -7,7 +7,7 @@
   "cardKinds": [
     "sectionRewrite"
   ],
-  "message": "Frontend Engineer · Acme · Mar 2021 – now · Berlin",
+  "message": "Frontend Engineer · Acme · Mar 2021 – now · Berlin, Germany",
   "locale": "en",
   "review": true,
   "replyId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
@@ -33,7 +33,12 @@
       },
       {
         "questionId": "q4",
-        "text": "Berlin"
+        "location": {
+          "city": "Berlin",
+          "country": "Germany",
+          "countryCode": "DE",
+          "placeId": "ChIJAVkDPzdOqEcRcDteW0YgIQQ"
+        }
       }
     ],
     "set": {
@@ -58,8 +63,8 @@
         {
           "id": "q4",
           "prompt": "In which city was your first job? I will add it to your resume.",
-          "kind": "text",
-          "placeholder": "Berlin, Germany"
+          "kind": "location",
+          "placeholder": "Berlin"
         }
       ],
       "submitLabel": "Add this job"

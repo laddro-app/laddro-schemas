@@ -3,6 +3,25 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.6 — 2026-12-24
+
+### Added (agent)
+- `agent/actions.v1.json` `icons`: the closed list of icon words an action
+  may name (briefcase, chart, chat, design, doc, download, folder, list,
+  mail, note, palette, pencil, photo, plus, search, send, skip, target,
+  text). The validator refuses an action whose icon is not in it.
+- Icon `skip` (a jump forward, >>), used by `skip_question` (was `send`,
+  which iOS drew as an up arrow). Clients map it: iOS `LDIcon.fastForward`,
+  Android `LaddroIcons.Line.FastForward`, web `fast-forward` (concept
+  `skip`).
+- Question kind `location` (contract 11): a place with suggestions from
+  `POST /places/autocomplete` + `POST /places/details`; answer
+  `location: { city, country, countryCode, placeId? }` (typed without a
+  pick: country and countryCode `""`, no placeId). Fixtures
+  `turn.questions-location`, `request.turn.answers-location`;
+  `request.turn.answers-kinds` answers its city card as a location;
+  `request.fields.json` lists `answerItem.location` and `location`.
+
 ## 0.22.5 — 2026-12-24
 
 ### Changed (agent)

@@ -2,7 +2,7 @@
 // Checks agent/actions.v1.json, the one registry of the Agent's quick
 // actions (iOS generates its Swift from it; the web and the backend read it):
 // every action has its words in every locale, every page and notification
-// names a known action, and every required kind but `resume` (always the
+// names a known action, every icon is in `icons`, and every required kind but `resume` (always the
 // page's or the default resume) has the box that opens when it is missing.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const doc = JSON.parse(readFileSync(join(root, 'agent', 'actions.v1.json'), 'utf8'));
 const errors = [];
 const ids = new Set();
+if (!Array.isArray(doc.icons) || new Set(doc.icons).size !== doc.icons.length || doc.icons.some((icon) => !/^[a-z]+$/.test(icon))) errors.push('icons: a list of distinct lower-case words');
 
 for (const action of doc.actions) {
   if (ids.has(action.id)) errors.push(`${action.id}: duplicate id`);
@@ -33,6 +34,7 @@ for (const action of doc.actions) {
   for (const kind of action.requires) {
     if (kind !== 'resume' && !action.missing[kind]) errors.push(`${action.id}: requires ${kind} but has no missing box`);
   }
+  if (!doc.icons.includes(action.icon)) errors.push(`${action.id}: unknown icon ${action.icon} (icons lists every word the clients map)`);
   if (!doc.destinations.includes(action.destination)) errors.push(`${action.id}: unknown destination ${action.destination}`);
 }
 for (const [page, list] of Object.entries(doc.pages)) {
