@@ -1,0 +1,40 @@
+{
+  "document": "resume",
+  "resumeId": "d29994e7-4d7b-4c0e-bb83-b3a748c18035",
+  "onCopy": false,
+  "accepted": [],
+  "history": [],
+  "cardKinds": [
+    "sectionRewrite"
+  ],
+  "message": "3 prace",
+  "locale": "pl",
+  "review": true,
+  "replyId": "0b6f4a52-3c1e-4f7a-9a51-1e2b9c7d8e01",
+  "platform": "ios",
+  "answers": {
+    "setId": "qs-00000008",
+    "items": [
+      {
+        "questionId": "q1",
+        "number": 3
+      }
+    ],
+    "set": {
+      "id": "qs-00000008",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": "Ile prac ma pokazać twoje CV?",
+          "kind": "number",
+          "min": 0,
+          "max": 15,
+          "unitOne": "praca",
+          "unitFew": "prace",
+          "unitOther": "prac",
+          "unit": "prac"
+        }
+      ]
+    }
+  }
+}
