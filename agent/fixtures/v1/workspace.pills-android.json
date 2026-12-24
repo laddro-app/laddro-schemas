@@ -1,0 +1,93 @@
+[
+  {
+    "type": "message.start",
+    "id": "00000000-0000-4000-8000-000000000018"
+  },
+  {
+    "type": "text.delta",
+    "text": "You add interviews on the application."
+  },
+  {
+    "type": "conversation",
+    "conversation": {
+      "id": "00000000-0000-4000-8000-000000000019",
+      "title": "Where do I add the interview?",
+      "applicationId": null,
+      "resumeId": null,
+      "coverLetterId": null,
+      "updatedAt": "2026-12-21T09:00:00.000Z",
+      "jobContext": null,
+      "messages": [
+        {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "role": "user",
+          "text": "Where do I add the interview?"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000018",
+          "role": "assistant",
+          "text": "You add interviews on the application.",
+          "resources": [],
+          "evidence": {
+            "sources": [],
+            "steps": [
+              {
+                "id": "context",
+                "label": "readContext",
+                "status": "done"
+              },
+              {
+                "id": "think",
+                "label": "thinking",
+                "status": "done"
+              }
+            ]
+          },
+          "reply": {
+            "id": "00000000-0000-4000-8000-000000000018",
+            "status": "done",
+            "steps": [],
+            "parts": [
+              {
+                "text": "You add interviews on the application."
+              }
+            ],
+            "sources": [],
+            "suggestions": [
+              {
+                "open": "applications",
+                "label": "Applications"
+              },
+              {
+                "open": "agent.history",
+                "label": "Conversations"
+              }
+            ],
+            "summary": "",
+            "summaryKeys": [],
+            "durationMs": 1200
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "suggestions",
+    "suggestions": [
+      {
+        "open": "applications",
+        "label": "Applications"
+      },
+      {
+        "open": "agent.history",
+        "label": "Conversations"
+      }
+    ]
+  },
+  {
+    "type": "message.end",
+    "summary": "",
+    "summaryKeys": [],
+    "durationMs": 1200
+  }
+]

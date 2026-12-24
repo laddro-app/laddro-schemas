@@ -1,5 +1,5 @@
 {
-  "$comment": "Laddro navigation map: every place of the app the Agent can take the person to, the ONE list for iOS, web and the backend (obsidian CONTRACT-Laddro-Agent-Stream.md section 10, screen pills). `id` is what a screen pill's `open` names; `params` fill it (a missing required param opens `parent` instead, up the chain); `title` is the pill's words per locale; `keywords` are what people say for it (matching only, never shown); `web` is the web app's path ({param} filled in), present only when the web has that page; `controls` are things on the page the app can spotlight (a pill's `control`), `focus` the one spotlit on arrival; `openOnly` = the Agent never acts there itself (plan, sign-in, deleting the account), it only opens it. `aliases` are the first screen pill ids. iOS generates Laddro/App/Routing/AppDestinations.generated.swift from this file (scripts/generate-app-destinations.py).",
+  "$comment": "Laddro navigation map: every place of the app the Agent can take the person to, the ONE list for iOS, web and the backend (obsidian CONTRACT-Laddro-Agent-Stream.md section 10, screen pills). `id` is what a screen pill's `open` names; `params` fill it (a missing required param opens `parent` instead, up the chain); `title` is the pill's words per locale; `keywords` are what people say for it (matching only, never shown); `web` is the web app's path ({param} filled in), present only when the web has that page; `controls` are things on the page the app can spotlight (a pill's `control`), `focus` the one spotlit on arrival; `openOnly` = the Agent never acts there itself (plan, sign-in, deleting the account), it only opens it. `platforms` are the apps that open the place (ios, android, web): a turn whose `platform` is not listed gets the nearest `parent` that is. `aliases` are the first screen pill ids. iOS generates Laddro/App/Routing/AppDestinations.generated.swift from this file (scripts/generate-app-destinations.py).",
   "version": 1,
   "locales": [
     "en",
@@ -113,6 +113,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/overview"
@@ -159,6 +160,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/documents/resumes"
@@ -255,6 +257,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/documents/resumes/{documentId}",
@@ -308,6 +311,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/documents/cover-letters/{documentId}",
@@ -358,6 +362,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/build-resume"
@@ -409,6 +414,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/build-resume/{documentId}",
@@ -463,6 +469,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/build-cover-letter/{documentId}",
@@ -1810,6 +1817,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/job-tracker"
@@ -1945,6 +1953,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/job-tracker/create"
@@ -1997,6 +2006,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/job-tracker/{applicationId}"
@@ -2047,6 +2057,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/job-tracker/{applicationId}/prepare"
@@ -2184,6 +2195,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/jobs"
@@ -2279,6 +2291,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/jobs/{jobId}"
@@ -2321,6 +2334,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/notes"
@@ -2369,6 +2383,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/notes/{noteId}"
@@ -2507,6 +2522,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/inbox"
@@ -2645,7 +2661,8 @@
       "parent": "agent",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -2693,6 +2710,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/my-plan/subscription",
@@ -2739,6 +2757,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account"
@@ -2882,6 +2901,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/my-plan",
@@ -2928,6 +2948,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/referrals"
@@ -3195,6 +3216,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/resume-site"
@@ -3333,6 +3355,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/notifications"
@@ -3381,6 +3404,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/appearance"
@@ -3557,6 +3581,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/languages"
@@ -3607,6 +3632,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/security-and-privacy",

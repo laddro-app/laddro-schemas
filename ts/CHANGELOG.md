@@ -3,6 +3,19 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.4 — 2026-12-24
+
+### Added (agent)
+- `agent/destinations.v1.json` `platforms` may name `android`: the places
+  the Android app routes today (26: the tabs, resume / cover letter /
+  builder by `documentId`, application detail and prepare, job detail,
+  note, `agent.history`, plan, and the settings pages it has). A turn
+  with `platform: "android"` gets those as screen pills; every other
+  place opens its nearest Android parent. The validator refuses unknown
+  or repeated platforms.
+- Fixtures `request.turn.android`, `request.workspace.android`,
+  `turn.pills-android`, `workspace.pills-android`.
+
 ## 0.22.3 — 2026-12-21
 
 ### Added (agent)

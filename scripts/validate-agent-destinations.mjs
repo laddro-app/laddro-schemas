@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Checks agent/destinations.v1.json, the navigation map of every place the
 // Agent can open (iOS generates its Swift from it; the web and the backend
-// read it): unique ids, a title in every locale, keywords in en and de, a
-// known parent without cycles, known params (a web path names exactly its
-// required ones), known controls, and aliases that name a destination.
+// read it; Android routes the places listed for it): unique ids, a title in
+// every locale, keywords in en and de, a known parent without cycles, known
+// params (a web path names exactly its required ones), known platforms (ios,
+// android, web; every place is an iOS one), known controls, and aliases that
+// name a destination.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -34,6 +36,10 @@ for (const d of doc.destinations) {
   }
   if (required.length && !d.parent) errors.push(`${d.id}: has required params but no parent to fall back to`);
   if (!d.platforms.includes('ios')) errors.push(`${d.id}: every destination is an iOS place`);
+  for (const platform of d.platforms) {
+    if (!['ios', 'android', 'web'].includes(platform)) errors.push(`${d.id}: unknown platform ${platform}`);
+  }
+  if (new Set(d.platforms).size !== d.platforms.length) errors.push(`${d.id}: a platform is listed twice`);
   if (d.platforms.includes('web') !== Boolean(d.web)) errors.push(`${d.id}: web platform and web path must go together`);
   if (d.web) {
     const named = [...d.web.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
