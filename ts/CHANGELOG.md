@@ -3,6 +3,18 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.7 — 2026-12-24
+
+### Added (agent)
+- `agent/entry-suggestions.v1.json`: the Agent entry bar's state-aware
+  suggestions (Mira's copy, approved by Oussama 12-24; Nadia's 21 locales).
+  Top-level `items` (label, fallback?, prompt or opens, action) defined once;
+  `pages` → rows `{ state, items: [ids] | use, note? }` in priority order;
+  `states`, `conditions`, `pluralCategories` (CLDR per locale), `newPages`
+  (22 page ids the actions registry does not have yet).
+- `scripts/validate-agent-entry-suggestions.mjs`: locales, placeholders vs
+  English, plural keys, no dashes, ids exist and are all used, `use` cycles.
+
 ## 0.22.6 — 2026-12-24
 
 ### Added (agent)
