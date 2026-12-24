@@ -29,6 +29,7 @@
           "kind": "number",
           "min": 0,
           "max": 15,
+          "start": 1,
           "unitOne": "praca",
           "unitFew": "prace",
           "unitOther": "prac",

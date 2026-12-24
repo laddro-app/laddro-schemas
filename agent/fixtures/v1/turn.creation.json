@@ -69,6 +69,7 @@
         "kind": "number",
         "min": 1,
         "max": 500,
+        "start": 1,
         "unitOne": "person",
         "unitOther": "people",
         "unit": "people"
