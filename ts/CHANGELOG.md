@@ -3,6 +3,14 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.8 — 2026-12-24
+
+### Removed (agent)
+- `agent/entry-suggestions.v1.json` and its validator. Oussama rejected the
+  separate suggestion copy: the Agent entry rotates each page's existing
+  quick-action chips from `actions.v1.json` and runs them with their own
+  context (iOS 156de119, Android 9e2d2dc; web never used the file).
+
 ## 0.22.7 — 2026-12-24
 
 ### Added (agent)
