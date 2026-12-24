@@ -532,7 +532,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -586,7 +587,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -639,7 +641,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -693,7 +696,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -745,7 +749,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -795,7 +800,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -847,7 +853,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -897,7 +904,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -946,7 +954,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -998,7 +1007,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1266,7 +1276,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1322,7 +1333,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1378,7 +1390,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1432,7 +1445,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1489,7 +1503,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1545,7 +1560,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1601,7 +1617,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1657,7 +1674,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -1713,7 +1731,8 @@
         }
       ],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "builder.customize",
@@ -2431,6 +2450,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/insights"
@@ -2476,6 +2496,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/insights?view=resume-site"
@@ -2571,6 +2592,7 @@
       ],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/inbox/{notificationId}"
@@ -2617,6 +2639,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/agent"
@@ -2803,6 +2826,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/personal-details"
@@ -2850,6 +2874,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/personal-details/name"
@@ -2994,6 +3019,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/referrals/enter-a-referral-link"
@@ -3039,6 +3065,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/jobs?settings=1"
@@ -3082,7 +3109,8 @@
       "parent": "settings.jobPreferences",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -3125,7 +3153,8 @@
       "parent": "settings.jobPreferences",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -3170,7 +3199,8 @@
       "parent": "settings.jobPreferences",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -3262,6 +3292,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/resume-site/visibility"
@@ -3307,6 +3338,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/resume-site/contact"
@@ -3450,6 +3482,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/appearance/theme"
@@ -3493,6 +3526,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/appearance/text"
@@ -3535,7 +3569,8 @@
       "parent": "settings.appearance",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -3684,6 +3719,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/manage-accounts",
@@ -3782,7 +3818,8 @@
       "parent": "settings",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ],
       "controls": [
         "settings.privacy.dataExport",
@@ -3878,6 +3915,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/delete-account",
@@ -3930,6 +3968,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/connections"
@@ -3976,7 +4015,8 @@
       "parent": "settings.connections",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -4147,6 +4187,7 @@
       "params": [],
       "platforms": [
         "ios",
+        "android",
         "web"
       ],
       "web": "/your-account/resources"
@@ -4191,7 +4232,8 @@
       "parent": "settings.help",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {
@@ -4232,7 +4274,8 @@
       "parent": "settings.help",
       "params": [],
       "platforms": [
-        "ios"
+        "ios",
+        "android"
       ]
     },
     {

@@ -3,6 +3,24 @@
 All notable changes to `@laddro-app/schemas` are documented here.
 This package follows [Semantic Versioning](https://semver.org/).
 
+## 0.22.5 — 2026-12-24
+
+### Changed (agent)
+- `agent/destinations.v1.json` lists `android` on 69 places (was 26): the
+  Android app now routes every place of the map (laddro-android
+  `AppDestinationRouter`), so `android` is added to each place it opens
+  as its own screen: the builder's ten sections, Customize and its eight
+  pages, both insights pages, an inbox notification, `agent`, the account
+  and name pages, the referral code, job preferences and its title,
+  location and workplace pages, the resume site's visibility and content,
+  accent, app font and icons, sign-ins, privacy, delete account,
+  connections, email import, and help with contact and feedback. Places
+  Android still opens only as their parent's screen stay off (Documents
+  cover letters filter, board, calendar, saved jobs, reorder sections,
+  the cover letter's parts, the builder's Agent, new interview, new
+  follow-up, a sign-in provider, data export, the email import sub-pages,
+  about): an Android turn gets that parent.
+
 ## 0.22.4 — 2026-12-24
 
 ### Added (agent)
