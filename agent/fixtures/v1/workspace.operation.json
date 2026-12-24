@@ -61,6 +61,12 @@
       "resumeId": null,
       "coverLetterId": null,
       "updatedAt": "2026-12-21T09:00:00.000Z",
+      "lastActivityAt": "2026-12-21T09:00:00.000Z",
+      "task": {
+        "actionId": null,
+        "subjectKind": "application",
+        "subjectId": "application-a"
+      },
       "jobContext": null,
       "messages": [
         {
