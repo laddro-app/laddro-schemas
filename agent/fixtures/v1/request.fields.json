@@ -79,6 +79,7 @@
     "other",
     "questionId",
     "range",
+    "skipped",
     "text",
     "value",
     "values"
